@@ -21,6 +21,12 @@ export const describeMyUtcOffset = (date: Date) =>
 export const describeMyLocalTime = (date: Date) =>
 	`${clockPart(date, "hour")}:${clockPart(date, "minute")} for me (${describeMyUtcOffset(date)})`;
 
+export const myClockHandDegrees = (date: Date) => {
+	const hours = Number(clockPart(date, "hour"));
+	const minutes = Number(clockPart(date, "minute"));
+	return { hour: (hours % 12) * 30 + minutes / 2, minute: minutes * 6 };
+};
+
 const myUtcOffsetMinutes = (date: Date) => {
 	const offset =
 		offsetFormat.formatToParts(date).find((it) => it.type === "timeZoneName")?.value ?? "";

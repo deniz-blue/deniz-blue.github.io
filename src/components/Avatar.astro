@@ -13,11 +13,11 @@ const poseProperties = ANIMATED_BONES.map((bone) => `@property ${poseVariable(bo
 
 <div class="avatar" data-avatar aria-hidden="true">
 	<div class="hearts" data-hearts="behind"></div>
-	<div class="behind-card">
+	<div class="scene">
 		<div class="layer" data-layer="body"><AvatarTree nodes={avatar.layers.body} /></div>
 		<div class="layer" data-layer="arms"><AvatarTree nodes={avatar.layers.arms} /></div>
+		<div class="layer" data-layer="head"><AvatarTree nodes={avatar.layers.head} /></div>
 	</div>
-	<div class="layer" data-layer="head"><AvatarTree nodes={avatar.layers.head} /></div>
 	<div class="hearts" data-hearts="front"></div>
 </div>
 
@@ -45,23 +45,21 @@ const poseProperties = ANIMATED_BONES.map((bone) => `@property ${poseVariable(bo
 		--pose-LeftArm: translate3d(calc(2.5 * var(--unit)), 0, calc(4 * var(--unit))) rotateZ(-172deg) rotateX(15deg);
 
 		position: relative;
-		z-index: 1;
 		width: 100%;
 		max-width: var(--container-size-sm);
 		height: calc(17 * var(--unit));
 		pointer-events: none;
 	}
 
-	.avatar,
-	.behind-card {
+	.avatar {
 		perspective: calc(100 * var(--unit));
 		perspective-origin: var(--center-x) calc(100% - 8 * var(--unit));
 	}
 
-	.behind-card {
+	.scene {
 		position: absolute;
 		inset: 0;
-		overflow: hidden;
+		transform-style: preserve-3d;
 	}
 
 	.layer {

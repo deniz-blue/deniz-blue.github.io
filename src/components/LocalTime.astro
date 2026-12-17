@@ -1,24 +1,44 @@
 ---
-import Clock from "~/assets/icons/clock.svg";
-import { describeMyUtcOffset } from "~/scripts/localTime";
+import Box from "~/components/Box.astro";
+import { describeMyUtcOffset, myClockHandDegrees } from "~/scripts/localTime";
+
+const handDegrees = myClockHandDegrees(new Date());
 ---
 
-<p class="local-time">
-	<Clock class="clock" aria-hidden="true" />
+<Box as="p" class="local-time" align="center" gap="0.3rem">
+	<svg
+		class="clock"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="round"
+		aria-hidden="true"
+	>
+		<circle cx="12" cy="12" r="9" />
+		<line class="hour-hand" x1="12" y1="12" x2="12" y2="8.5" style={`rotate: ${handDegrees.hour}deg`} />
+		<line class="minute-hand" x1="12" y1="12" x2="12" y2="6.5" style={`rotate: ${handDegrees.minute}deg`} />
+	</svg>
 	<span class="time">{describeMyUtcOffset(new Date())}</span>
-</p>
+</Box>
 
 <script>
 	import {
 		describeDifferenceFromVisitor,
 		describeMyLocalTime,
 		millisecondsToNextMinute,
+		myClockHandDegrees,
 	} from "~/scripts/localTime";
 
 	const time = document.querySelector<HTMLElement>(".local-time .time")!;
+	const hourHand = document.querySelector<SVGElement>(".local-time .hour-hand")!;
+	const minuteHand = document.querySelector<SVGElement>(".local-time .minute-hand")!;
 
 	const update = () => {
 		const now = new Date();
+		const handDegrees = myClockHandDegrees(now);
+		hourHand.style.rotate = `${handDegrees.hour}deg`;
+		minuteHand.style.rotate = `${handDegrees.minute}deg`;
 		time.textContent = `${describeMyLocalTime(now)}, ${describeDifferenceFromVisitor(now)}`;
 		setTimeout(update, millisecondsToNextMinute(now));
 	};
@@ -28,16 +48,16 @@ import { describeMyUtcOffset } from "~/scripts/localTime";
 
 <style>
 	.local-time {
-		display: flex;
-		align-items: center;
-		gap: 0.3rem;
 		color: var(--color-text-dim);
-		font-size: var(--font-size-sm);
 		font-variant-numeric: tabular-nums;
 	}
 
 	.clock {
-		width: 0.875rem;
-		height: 0.875rem;
+		width: 1.125em;
+		height: 1.125em;
+	}
+
+	.clock line {
+		transform-origin: 12px 12px;
 	}
 </style>

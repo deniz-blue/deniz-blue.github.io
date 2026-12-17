@@ -1,0 +1,67 @@
+---
+import SpiralCalendar from "~/assets/icons/spiral-calendar.svg";
+
+const { class: className, ...attributes } = Astro.props;
+
+const COLUMN_EDGES = [16.66, 29.57, 42.48, 55.4, 68.31, 81.22, 94.14, 107.05];
+const ROW_EDGES = [45.12, 57.39, 69.65, 81.92, 94.18, 106.45];
+const FIRST_WEEKDAY = 2;
+const DAYS_IN_MONTH = 30;
+const GRID_LINE_WIDTH = 1;
+
+const days = Array.from({ length: DAYS_IN_MONTH }, (_, day) => {
+	const cell = day + FIRST_WEEKDAY;
+	const column = cell % 7;
+	const row = Math.floor(cell / 7);
+	return {
+		x: COLUMN_EDGES[column] + GRID_LINE_WIDTH / 2,
+		y: ROW_EDGES[row] + GRID_LINE_WIDTH / 2,
+		width: COLUMN_EDGES[column + 1] - COLUMN_EDGES[column] - GRID_LINE_WIDTH,
+		height: ROW_EDGES[row + 1] - ROW_EDGES[row] - GRID_LINE_WIDTH,
+		delay: ((day * 13) % DAYS_IN_MONTH) * 0.2,
+		duration: 2.5 + ((day * 7) % 11) * 0.4,
+	};
+});
+---
+
+<svg class:list={["animated-calendar", className]} viewBox="0 0 128 128" aria-hidden="true" {...attributes}>
+	<SpiralCalendar width="128" height="128" />
+	{
+		days.map(({ x, y, width, height, delay, duration }) => (
+			<rect
+				class="day"
+				x={x}
+				y={y}
+				width={width}
+				height={height}
+				style={`animation-delay: ${delay}s; animation-duration: ${duration}s`}
+			/>
+		))
+	}
+</svg>
+
+<style>
+	.day {
+		fill: #fb8c00;
+		opacity: 0;
+		animation-name: day-flash;
+		animation-timing-function: ease-in-out;
+		animation-iteration-count: infinite;
+	}
+
+	@keyframes day-flash {
+		10% {
+			opacity: 1;
+		}
+
+		20% {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.day {
+			animation: none;
+		}
+	}
+</style>

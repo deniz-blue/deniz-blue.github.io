@@ -1,35 +1,35 @@
 ---
-import { Image } from "astro:assets";
-import discord from "~/assets/icons/discord.png";
-import github from "~/assets/icons/github.svg";
-import mail from "~/assets/icons/mail.svg";
+import Box from "~/components/Box.astro";
+import DiscordIcon from "~/assets/icons/tabler/brand-discord.svg";
+import GitHubIcon from "~/assets/icons/tabler/brand-github.svg";
+import MailIcon from "~/assets/icons/tabler/mail.svg";
 import { externalLinkAttributes } from "~/scripts/links";
 
 const links = [
-	{ name: "GitHub", href: "https://github.com/deniz-blue", icon: github },
-	{ name: "Discord", copy: "deniz.blue", icon: discord },
-	{ name: "Mail", email: "deniz@deniz.blue", icon: mail },
+	{ name: "GitHub", href: "https://github.com/deniz-blue", icon: GitHubIcon },
+	{ name: "Discord", copy: "deniz.blue", icon: DiscordIcon },
+	{ name: "Mail", email: "deniz@deniz.blue", icon: MailIcon },
 ];
 ---
 
-<div class="links-row">
+<Box class="links-row" wrap>
 	{
-		links.map(({ name, href, email, copy, icon }) =>
+		links.map(({ name, href, email, copy, icon: Icon }) =>
 			copy === undefined ? (
 				<a href={href} data-email-base64={email && btoa(email)} {...externalLinkAttributes(href)}>
-					<Image src={icon} alt="" aria-hidden loading="eager" width={14} height={14} densities={[1, 2]} />
+					<Icon class="icon" aria-hidden="true" />
 					{name}
 				</a>
 			) : (
 				<button type="button" data-copy={copy} title={`Copy ${copy}`}>
-					<Image src={icon} alt="" aria-hidden loading="eager" width={14} height={14} densities={[1, 2]} />
+					<Icon class="icon" aria-hidden="true" />
 					<span class="name">{name}</span>
 					<span class="copied" aria-hidden="true"></span>
 				</button>
 			),
 		)
 	}
-</div>
+</Box>
 
 <script>
 	import { prefersReducedMotion } from "~/scripts/motion";
@@ -87,9 +87,9 @@ const links = [
 
 <style>
 	.links-row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-sm);
+		--link-padding: 0.375rem;
+
+		margin-inline: calc(-1 * var(--link-padding));
 	}
 
 	a,
@@ -98,29 +98,43 @@ const links = [
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
-		padding: 0;
+		padding: 0 var(--link-padding);
 		border: 0;
+		border-radius: 999px;
 		background: none;
 		color: var(--color-text);
 		font: inherit;
-		font-weight: 500;
+		line-height: 1.6;
 		text-decoration: none;
 		cursor: pointer;
-		transition: color 0.15s ease-in-out;
+		transition:
+			color 0.15s ease-in-out,
+			background-color 0.15s ease-in-out,
+			box-shadow 0.15s ease-in-out,
+			scale 0.1s ease-in-out;
 	}
 
-	img {
+	.icon {
+		width: 1.125em;
+		height: 1.125em;
 		opacity: 0.8;
 		transition: opacity 0.15s ease-in-out;
 	}
 
 	a:hover,
 	button:hover {
+		background: rgb(255 255 255 / 10%);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%);
 		color: var(--color-text-strong);
 	}
 
-	a:hover img,
-	button:hover img {
+	a:active,
+	button:active {
+		scale: 0.97;
+	}
+
+	a:hover .icon,
+	button:hover .icon {
 		opacity: 1;
 	}
 

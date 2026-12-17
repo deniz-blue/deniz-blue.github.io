@@ -1,9 +1,11 @@
-<article class="content-card" data-portal-exit>
+<article class="content-card">
 	<slot />
 </article>
 
 <style>
 	.content-card {
+		position: relative;
+		isolation: isolate;
 		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;

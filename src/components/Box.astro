@@ -1,0 +1,31 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+const SPACING_TOKENS = new Set(["xs", "sm", "md", "lg", "xl"]);
+
+type Spacing = "xs" | "sm" | "md" | "lg" | "xl";
+
+type Props<Tag extends HTMLTag = "div"> = Omit<Polymorphic<{ as: Tag }>, "style"> & {
+	direction?: "row" | "column";
+	align?: "start" | "center" | "end" | "stretch" | "baseline";
+	justify?: "start" | "center" | "end" | "space-between" | "space-around";
+	gap?: Spacing | (string & {});
+	wrap?: boolean;
+};
+
+const { as: Tag = "div", direction, align, justify, gap, wrap, ...attributes } = Astro.props;
+---
+
+<Tag
+	{...attributes}
+	style={{
+		display: "flex",
+		flexDirection: direction,
+		alignItems: align,
+		justifyContent: justify,
+		gap: gap && SPACING_TOKENS.has(gap) ? `var(--spacing-${gap})` : gap,
+		flexWrap: wrap && "wrap",
+	}}
+>
+	<slot />
+</Tag>

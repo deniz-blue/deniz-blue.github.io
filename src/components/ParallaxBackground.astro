@@ -1,0 +1,83 @@
+---
+import dotsBack from "~/assets/patterns/dots-back.svg";
+import dotsFront from "~/assets/patterns/dots-front.svg";
+import dotsMiddle from "~/assets/patterns/dots-middle.svg";
+
+const layers = [
+	{ image: dotsBack, scrollRate: 0.15 },
+	{ image: dotsMiddle, scrollRate: 0.4 },
+	{ image: dotsFront, scrollRate: 0.7 },
+];
+
+// CSS: a scroll-driven animation splits its range evenly between its iterations.
+const LONGEST_PAGE_PIXELS = 1_000_000;
+---
+
+<div class="parallax-background" aria-hidden="true" style={`--scroll-range: ${LONGEST_PAGE_PIXELS}px`}>
+	{
+		layers.map(({ image, scrollRate }) => (
+			<div
+				class="layer"
+				data-scroll-rate={scrollRate}
+				data-tile-height={image.height}
+				style={{
+					backgroundImage: `url(${image.src})`,
+					height: `calc(100% + ${image.height}px)`,
+					"--tile-height": `${image.height}px`,
+					"--tiles-in-range": (LONGEST_PAGE_PIXELS * scrollRate) / image.height,
+				}}
+			/>
+		))
+	}
+</div>
+
+<script>
+	import { animateOnScroll, supportsScrollDrivenAnimations } from "~/scripts/motion";
+
+	const layers = [...document.querySelectorAll<HTMLElement>(".parallax-background .layer")].map((element) => ({
+		element,
+		scrollRate: Number(element.dataset.scrollRate),
+		tileHeight: Number(element.dataset.tileHeight),
+	}));
+
+	const moveLayers = () => {
+		for (const { element, scrollRate, tileHeight } of layers) {
+			element.style.translate = `0 ${-((scrollY * scrollRate) % tileHeight)}px`;
+		}
+	};
+
+	if (!supportsScrollDrivenAnimations()) animateOnScroll(moveLayers);
+</script>
+
+<style>
+	.parallax-background {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.layer {
+		position: absolute;
+		inset: 0 0 auto;
+		will-change: translate;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: scroll()) {
+			.layer {
+				animation: scroll-tiles linear;
+				animation-iteration-count: var(--tiles-in-range);
+				animation-timeline: scroll(root);
+				animation-range: 0 var(--scroll-range);
+			}
+		}
+	}
+
+	@keyframes scroll-tiles {
+		to {
+			translate: 0 calc(-1 * var(--tile-height));
+		}
+	}
+</style>

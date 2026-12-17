@@ -8,20 +8,18 @@ interface Props extends HTMLAttributes<"a"> {
 	href: string;
 	icon?: ImageMetadata;
 	name: string;
-	glowGradient?: string;
 	workInProgress?: boolean;
 }
 
-const { href, icon, name, glowGradient, workInProgress, ...attributes } = Astro.props;
+const { href, icon, name, workInProgress, ...attributes } = Astro.props;
 ---
 
 <a
 	{...attributes}
-	class:list={["pill", { "work-in-progress": workInProgress }]}
+	class:list={["pill", { "with-icon": icon }]}
 	href={href}
 	{...externalLinkAttributes(href)}
 >
-	{glowGradient && <span class="glow" style={{ background: glowGradient }} />}
 	{
 		icon && (
 			<Image
@@ -29,8 +27,8 @@ const { href, icon, name, glowGradient, workInProgress, ...attributes } = Astro.
 				alt=""
 				aria-hidden
 				loading="eager"
-				width={16}
-				height={16}
+				width={26}
+				height={26}
 				densities={[1, 2]}
 			/>
 		)
@@ -54,10 +52,19 @@ const { href, icon, name, glowGradient, workInProgress, ...attributes } = Astro.
 		font-weight: 600;
 		line-height: 1.6;
 		text-decoration: none;
+		transition:
+			background-color 0.15s ease-in-out,
+			box-shadow 0.15s ease-in-out,
+			scale 0.1s ease-in-out;
 	}
 
-	.work-in-progress {
-		background: repeating-linear-gradient(-45deg, rgb(240 178 50 / 22%) 0 6px, rgb(255 255 255 / 4%) 6px 12px);
+	.pill:hover {
+		background: rgb(255 255 255 / 10%);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%);
+	}
+
+	.pill:active {
+		scale: 0.97;
 	}
 
 	.badge {
@@ -72,23 +79,6 @@ const { href, icon, name, glowGradient, workInProgress, ...attributes } = Astro.
 		line-height: 1rem;
 	}
 
-	.glow {
-		position: absolute;
-		top: 50%;
-		left: 14px;
-		width: 40px;
-		height: 40px;
-		border-radius: 50%;
-		opacity: 0.3;
-		filter: blur(12px);
-		transform: translate(-50%, -50%);
-		transition: opacity 0.2s ease-in-out;
-	}
-
-	.pill:hover .glow {
-		opacity: 0.5;
-	}
-
 	img,
 	.name {
 		position: relative;
@@ -96,5 +86,12 @@ const { href, icon, name, glowGradient, workInProgress, ...attributes } = Astro.
 
 	img {
 		align-self: center;
+		width: var(--icon-size);
+		height: var(--icon-size);
+		border-radius: 50%;
+	}
+
+	.with-icon {
+		padding-left: 1px;
 	}
 </style>

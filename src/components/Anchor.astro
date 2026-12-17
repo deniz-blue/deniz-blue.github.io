@@ -5,9 +5,10 @@ import { externalLinkAttributes } from "~/scripts/links";
 type Props = HTMLAttributes<"a"> & { href: string };
 
 const { href, class: className, ...rest } = Astro.props;
+const content = (await Astro.slots.render("default")).trim();
 ---
 
-<a class:list={["anchor", className]} href={href} {...externalLinkAttributes(href)} {...rest}><slot /></a>
+<a class:list={["anchor", className]} href={href} {...externalLinkAttributes(href)} {...rest} set:html={content} />
 
 <style>
 	.anchor {
