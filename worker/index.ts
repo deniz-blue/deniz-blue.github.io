@@ -1,5 +1,6 @@
 import { getServerByName } from "partyserver";
 import { findRedirect } from "./redirects";
+import { answerWebfinger } from "./webfinger";
 
 export { Cursors } from "./cursors";
 
@@ -16,6 +17,8 @@ export default {
 			const room = await getServerByName(env.Cursors, ROOM_NAME);
 			return room.fetch(request);
 		}
+
+		if (url.pathname === "/.well-known/webfinger") return answerWebfinger(url);
 
 		const redirect = findRedirect(url);
 		if (redirect) return Response.redirect(redirect.href, 301);
