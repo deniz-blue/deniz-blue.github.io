@@ -5,10 +5,10 @@ import type { Point } from "~/scripts/avatar/math";
 
 const REST_DELAY_MS = 3000;
 
-const eyeOffset = (avatar: HTMLElement): Point => {
-	const box = avatar.getBoundingClientRect();
-	const eyes = avatar.querySelector("[data-part='Eyes']")?.getBoundingClientRect();
-	return eyes ? { x: eyes.left - box.left, y: eyes.top - box.top } : { x: box.width / 2, y: box.height / 2 };
+const eyeOffsetFromHead = (head: HTMLElement): Point => {
+	const anchor = head.getBoundingClientRect();
+	const eyes = head.querySelector("[data-part='Eyes']")?.getBoundingClientRect();
+	return eyes ? { x: eyes.left - anchor.left, y: eyes.top - anchor.top } : { x: 0, y: 0 };
 };
 
 const heartArea = (avatar: HTMLElement): HeartArea => {
@@ -33,12 +33,13 @@ export const listenForPets = (avatar: HTMLElement, pet: (area: HeartArea) => voi
 };
 
 export const followPointer = (avatar: HTMLElement, look: (toward: Angles) => void) => {
-	const offset = eyeOffset(avatar);
+	const head = avatar.querySelector<HTMLElement>("[data-layer='head']")!;
+	const offset = eyeOffsetFromHead(head);
 	let restTimer: ReturnType<typeof setTimeout> | undefined;
 	const lookAtPointer = (event: PointerEvent) => {
 		clearTimeout(restTimer);
-		const box = avatar.getBoundingClientRect();
-		look(anglesToward({ x: box.left + offset.x, y: box.top + offset.y }, { x: event.clientX, y: event.clientY }));
+		const anchor = head.getBoundingClientRect();
+		look(anglesToward({ x: anchor.left + offset.x, y: anchor.top + offset.y }, { x: event.clientX, y: event.clientY }));
 	};
 	addEventListener("pointermove", lookAtPointer);
 	addEventListener("pointerdown", lookAtPointer);
