@@ -1,0 +1,67 @@
+---
+import type { Post } from "~/scripts/posts";
+
+interface Props {
+	older?: Pick<Post, "id" | "title">;
+	newer?: Pick<Post, "id" | "title">;
+}
+
+const { older, newer } = Astro.props;
+---
+
+<nav class="adjacent-posts" aria-label="More posts">
+	{
+		newer && (
+			<a class="hover-pill tinted newer" href={`/blog/${newer.id}/`} rel="prev">
+				<span class="direction">← Newer</span>
+				<span class="title">{newer.title}</span>
+			</a>
+		)
+	}
+	{
+		older && (
+			<a class="hover-pill tinted older" href={`/blog/${older.id}/`} rel="next">
+				<span class="direction">Older →</span>
+				<span class="title">{older.title}</span>
+			</a>
+		)
+	}
+</nav>
+
+<style>
+	.adjacent-posts {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-sm);
+		margin-top: var(--spacing-xl);
+	}
+
+	a {
+		display: flex;
+		flex-direction: column;
+		padding: var(--spacing-xs) var(--spacing-sm);
+		border-radius: var(--radius-md);
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	a:hover {
+		color: var(--color-text-strong);
+	}
+
+	.older {
+		grid-column: 2;
+		text-align: right;
+	}
+
+	.direction {
+		color: var(--color-text-dim);
+		font-size: var(--font-size-sm);
+	}
+
+	.title {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+</style>

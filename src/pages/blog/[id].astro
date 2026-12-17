@@ -1,25 +1,51 @@
 ---
 import Base from "~/layouts/Base.astro";
 import ContentCard from "~/components/ContentCard.astro";
-import Anchor from "~/components/Anchor.astro";
-import Box from "~/components/Box.astro";
 import Prose from "~/components/Prose.astro";
-import { getPosts } from "~/scripts/posts";
+import BlogSidebar from "~/components/BlogSidebar.astro";
+import AdjacentPosts from "~/components/AdjacentPosts.astro";
+import { getPosts, type Post } from "~/scripts/posts";
 
-export const getStaticPaths = async () =>
-	(await getPosts()).map((post) => ({ params: { id: post.id }, props: post }));
+export const getStaticPaths = async () => {
+	const posts = await getPosts();
+	return posts.map((post) => ({ params: { id: post.id }, props: { post, posts } }));
+};
 
-const { title, Content } = Astro.props;
+interface Props {
+	post: Post;
+	posts: Post[];
+}
+
+const { post, posts } = Astro.props;
+const { title, Content } = post;
+const index = posts.findIndex(({ id }) => id === post.id);
 ---
 
 <Base title={`${title} - deniz.blue`}>
-	<ContentCard>
-		<Box gap="md">
-			<Anchor href="/">← Home</Anchor>
-			<Anchor href="/blog/">Blog</Anchor>
-		</Box>
-		<Prose>
-			<Content />
-		</Prose>
-	</ContentCard>
+	<div class="blog-layout">
+		<BlogSidebar posts={posts} currentId={post.id} />
+		<ContentCard>
+			<Prose>
+				<Content />
+			</Prose>
+			<AdjacentPosts older={posts[index + 1]} newer={posts[index - 1]} />
+		</ContentCard>
+	</div>
 </Base>
+
+<style>
+	.blog-layout {
+		display: grid;
+		grid-template-columns: minmax(0, var(--container-size-sm));
+		justify-content: center;
+		gap: var(--spacing-sm);
+		width: 100%;
+	}
+
+	@media (width >= 71rem) {
+		.blog-layout {
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--container-size-sm)) minmax(0, 1fr);
+			gap: var(--spacing-md);
+		}
+	}
+</style>

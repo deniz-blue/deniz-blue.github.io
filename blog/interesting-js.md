@@ -1,3 +1,7 @@
+---
+date: 2026-05-14
+---
+
 # Interesting JavaScript Patterns
 
 Here's a list of patterns and techniques in JavaScript that are uncommon but interesting!
@@ -11,16 +15,14 @@ You can actually use normal blocks to make it look more structured:
 ```javascript
 const value = 10;
 switch (value) {
-	case 1:
-		{
-			console.log("one!!!");
-		}
+	case 1: {
+		console.log("one!!!");
 		break;
-	case 10:
-		{
-			console.log("ten!!!");
-		}
+	}
+	case 10: {
+		console.log("ten!!!");
 		break;
+	}
 	default: {
 		console.log("idk!!!");
 	}
@@ -34,23 +36,21 @@ Also, usually in a `switch` statement, you would switch on an expression and hav
 ```javascript
 const value = 10;
 switch (true) {
-	case value < 5:
-		{
-			console.log("come back when you're mmmm a little richer");
-		}
+	case value < 5: {
+		console.log("come back when you're mmmm a little richer");
 		break;
-	case value === 67:
-		{
-			console.log("r u serious");
-		}
+	}
+	case value === 67: {
+		console.log("r u serious");
 		break;
+	}
 	default: {
 		console.log("yea sure");
 	}
 }
 ```
 
-Funnily enough, its now more closer to some sort of `match` statement.
+Funnily enough, it's now closer to some sort of `match` statement.
 
 ## 2. Breaking out of blocks
 
@@ -85,7 +85,7 @@ I think that's very useful for cases when you are doing a lot of conditional log
 You must have heard of `try...catch` blocks, and there exists a third block called `finally` that runs regardless of `try` succeeding or failing.
 
 ```javascript
-const demo = (error: boolean) => {
+const demo = (error) => {
 	try {
 		if (error) throw new Error("You told me to throw");
 		console.log("Success!");
@@ -159,3 +159,5 @@ const o: O = {
 	fn: () => void Math.random(),
 };
 ```
+
+If you know any more, do tell! Anyways, now go confuse your coworkers >:3

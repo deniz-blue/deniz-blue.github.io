@@ -25,6 +25,8 @@ import LinksRow from "~/components/LinksRow.astro";
 import LocalTime from "~/components/LocalTime.astro";
 import VisitorCount from "~/components/VisitorCount.astro";
 import TherianSymbol from "~/assets/icons/therian.svg";
+import NotebookIcon from "~/assets/icons/tabler/notebook.svg";
+import ArrowRightIcon from "~/assets/icons/tabler/arrow-right.svg";
 import hlrVillage from "~/assets/hlr-village.webp";
 ---
 
@@ -46,7 +48,14 @@ import hlrVillage from "~/assets/hlr-village.webp";
 				<div>
 					<LinksRow />
 					<LocalTime />
-				<VisitorCount />
+					<p>
+						<a class="blog-line" href="/blog/">
+							<NotebookIcon class="icon" aria-hidden="true" />
+							Blog
+							<ArrowRightIcon class="icon" aria-hidden="true" />
+						</a>
+					</p>
+					<VisitorCount />
 				</div>
 			</Box>
 
@@ -204,6 +213,25 @@ import hlrVillage from "~/assets/hlr-village.webp";
 		overflow: hidden;
 		border-radius: var(--radius-md);
 		pointer-events: none;
+	}
+
+	.blog-line {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		color: var(--color-text-dim);
+		text-decoration: none;
+		transition: color 0.15s ease-in-out;
+	}
+
+	.blog-line:hover {
+		color: var(--color-text-strong);
+	}
+
+	.blog-line .icon {
+		flex-shrink: 0;
+		width: 1.125em;
+		height: 1.125em;
 	}
 
 	.therian-watermark {

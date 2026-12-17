@@ -1,0 +1,228 @@
+---
+import ArrowLeftIcon from "~/assets/icons/tabler/arrow-left.svg";
+import HomeIcon from "~/assets/icons/tabler/home.svg";
+import ListIcon from "~/assets/icons/tabler/list.svg";
+import type { Post } from "~/scripts/posts";
+
+interface Props {
+	posts: Pick<Post, "id" | "title">[];
+	currentId: string;
+}
+
+const { posts, currentId } = Astro.props;
+---
+
+<aside class="blog-sidebar">
+	<a class="hover-pill icon-link home" href="/">
+		<ArrowLeftIcon class="icon" aria-hidden="true" />
+		<HomeIcon class="icon" aria-hidden="true" />
+		Home
+	</a>
+	<button class="hover-pill icon-link tinted posts-button" type="button" popovertarget="blog-posts">
+		<ListIcon class="icon" aria-hidden="true" />
+		Posts
+	</button>
+	<nav id="blog-posts" popover aria-labelledby="blog-posts-heading">
+		<h2 id="blog-posts-heading">Posts</h2>
+		<ul>
+			{
+				posts.map(({ id, title }) => (
+					<li>
+						<a href={`/blog/${id}/`} title={title} aria-current={id === currentId ? "page" : undefined}>
+							<span class="title" data-marquee>
+								<span>{title}</span>
+							</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</aside>
+
+<script>
+	const measureMarquee = (clip: HTMLElement) => {
+		const distance = Math.max(0, (clip.firstElementChild as HTMLElement).offsetWidth - clip.clientWidth);
+		clip.toggleAttribute("data-overflowing", distance > 0);
+		clip.style.setProperty("--marquee-distance", `${distance}px`);
+		clip.style.setProperty("--marquee-duration", `${1 + distance / 30}s`);
+	};
+
+	const clips = [...document.querySelectorAll<HTMLElement>("[data-marquee]")];
+	const observer = new ResizeObserver((entries) => {
+		for (const entry of entries) measureMarquee(entry.target as HTMLElement);
+	});
+	for (const clip of clips) observer.observe(clip);
+	document.fonts.ready.then(() => clips.forEach(measureMarquee));
+
+	const drawer = document.querySelector<HTMLElement>("#blog-posts")!;
+	matchMedia("(width >= 71rem)").addEventListener("change", (event) => {
+		if (event.matches && drawer.matches(":popover-open")) drawer.hidePopover();
+	});
+</script>
+
+<style>
+	.blog-sidebar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.home {
+		margin-left: calc(-1 * var(--link-padding));
+	}
+
+	h2 {
+		margin: 0 0 var(--spacing-sm);
+		color: var(--color-text-strong);
+		font-size: var(--font-size-lg);
+		font-weight: 700;
+	}
+
+	h2::before {
+		content: "#" / "";
+		margin-right: 0.4em;
+		color: var(--color-primary);
+	}
+
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	ul a {
+		display: flex;
+		padding: 0.375rem var(--spacing-xs);
+		border-radius: var(--radius-md);
+		color: var(--color-text);
+		text-decoration: none;
+		transition:
+			color 0.15s ease-in-out,
+			background-color 0.15s ease-in-out;
+	}
+
+	ul a:hover {
+		background: rgb(255 255 255 / 5%);
+		color: var(--color-text-strong);
+	}
+
+	ul a[aria-current="page"] {
+		background: rgb(255 255 255 / 7%);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+		color: var(--color-text-strong);
+	}
+
+	.title {
+		overflow: hidden;
+		line-height: 1.4;
+		white-space: nowrap;
+	}
+
+	.title > span {
+		display: inline-block;
+	}
+
+	.title[data-overflowing] {
+		mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+	}
+
+	ul a:is(:hover, :focus-visible) .title[data-overflowing] {
+		mask-image: none;
+	}
+
+	ul a:is(:hover, :focus-visible) .title[data-overflowing] > span {
+		animation: marquee var(--marquee-duration) linear infinite alternate;
+	}
+
+	@keyframes marquee {
+		0%,
+		15% {
+			translate: 0;
+		}
+
+		85%,
+		100% {
+			translate: calc(-1 * var(--marquee-distance));
+		}
+	}
+
+	nav[popover] {
+		inset: 0 auto 0 0;
+		box-sizing: border-box;
+		width: min(18rem, 85vw);
+		max-width: none;
+		height: 100dvh;
+		max-height: none;
+		margin: 0;
+		padding: var(--spacing-lg) var(--spacing-md);
+		border: 0;
+		border-radius: 0 1rem 1rem 0;
+		background: rgb(30 28 38 / 85%);
+		backdrop-filter: blur(12px);
+		box-shadow: 4px 0 24px rgb(0 0 0 / 50%);
+		color: inherit;
+		z-index: 10;
+		display: block;
+		visibility: hidden;
+		translate: -100% 0;
+		transition:
+			translate 0.25s ease-out,
+			visibility 0.25s;
+	}
+
+	nav[popover]:popover-open {
+		visibility: visible;
+		translate: 0 0;
+	}
+
+	nav[popover]::backdrop {
+		background: rgb(0 0 0 / 40%);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		nav[popover] {
+			transition: none;
+		}
+
+		.title > span {
+			animation: none !important;
+		}
+	}
+
+	@media (width >= 71rem) {
+		.blog-sidebar {
+			position: sticky;
+			top: var(--spacing-xl);
+			flex-direction: column;
+			align-items: stretch;
+			align-self: start;
+			gap: var(--spacing-sm);
+		}
+
+		.home {
+			align-self: start;
+		}
+
+		.posts-button {
+			display: none;
+		}
+
+		nav[popover] {
+			position: static;
+			visibility: visible;
+			width: auto;
+			height: auto;
+			padding: 0;
+			border-radius: 0;
+			background: none;
+			backdrop-filter: none;
+			box-shadow: none;
+			translate: none;
+			transition: none;
+		}
+	}
+</style>
