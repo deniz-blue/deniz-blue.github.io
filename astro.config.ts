@@ -20,7 +20,19 @@ export default defineConfig({
 				},
 			],
 		}),
-		shikiConfig: { themes: { dark: "github-dark" }, defaultColor: false },
+		shikiConfig: {
+			themes: { dark: "github-dark" },
+			defaultColor: false,
+			transformers: [
+				{
+					name: "comment-contrast",
+					// Astro's shikiConfig has no colorReplacements, so it is set on Shiki's options here.
+					preprocess(_code, options) {
+						options.colorReplacements = { "#6a737d": "#7d8590" };
+					},
+				},
+			],
+		},
 	},
 	vite: {
 		server: {

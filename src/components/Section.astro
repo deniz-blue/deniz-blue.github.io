@@ -10,7 +10,7 @@ const id = title
 	.replace(/^-|-$/g, "");
 ---
 
-<section>
+<section aria-labelledby={id}>
 	{
 		Astro.slots.has("decoration") && (
 			<div class="decoration">

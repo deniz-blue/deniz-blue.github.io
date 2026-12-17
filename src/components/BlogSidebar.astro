@@ -12,7 +12,7 @@ interface Props {
 const { posts, currentId } = Astro.props;
 ---
 
-<aside class="blog-sidebar">
+<div class="blog-sidebar">
 	<a class="hover-pill icon-link home" href="/">
 		<ArrowLeftIcon class="icon" aria-hidden="true" />
 		<HomeIcon class="icon" aria-hidden="true" />
@@ -23,7 +23,7 @@ const { posts, currentId } = Astro.props;
 		Posts
 	</button>
 	<nav id="blog-posts" popover aria-labelledby="blog-posts-heading">
-		<h2 id="blog-posts-heading">Posts</h2>
+		<p class="heading" id="blog-posts-heading">Posts</p>
 		<ul>
 			{
 				posts.map(({ id, title }) => (
@@ -38,7 +38,7 @@ const { posts, currentId } = Astro.props;
 			}
 		</ul>
 	</nav>
-</aside>
+</div>
 
 <script>
 	const measureMarquee = (clip: HTMLElement) => {
@@ -72,14 +72,14 @@ const { posts, currentId } = Astro.props;
 		margin-left: calc(-1 * var(--link-padding));
 	}
 
-	h2 {
+	.heading {
 		margin: 0 0 var(--spacing-sm);
 		color: var(--color-text-strong);
 		font-size: var(--font-size-lg);
 		font-weight: 700;
 	}
 
-	h2::before {
+	.heading::before {
 		content: "#" / "";
 		margin-right: 0.4em;
 		color: var(--color-primary);

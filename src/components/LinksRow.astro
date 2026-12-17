@@ -29,6 +29,7 @@ const links = [
 			),
 		)
 	}
+	<span class="sr-only" role="status" data-copy-status></span>
 </Box>
 
 <script>
@@ -36,6 +37,12 @@ const links = [
 
 	for (const link of document.querySelectorAll<HTMLAnchorElement>(".links-row a[data-email-base64]"))
 		link.href = `mailto:${atob(link.dataset.emailBase64!)}`;
+
+	const status = document.querySelector<HTMLElement>(".links-row [data-copy-status]")!;
+	const announce = (message: string) => {
+		status.textContent = "";
+		setTimeout(() => (status.textContent = message), 50);
+	};
 
 	const messages = [
 		"Username copied!",
@@ -58,8 +65,10 @@ const links = [
 				await navigator.clipboard.writeText(text);
 			} catch {
 				button.querySelector(".name")!.textContent = text;
+				announce(`Could not copy. Username: ${text}`);
 				return;
 			}
+			announce(`Copied ${text}`);
 			const message = template.cloneNode() as HTMLElement;
 			message.textContent = messages[Math.min(copies, messages.length - 1)]!;
 			copies++;
