@@ -8,15 +8,14 @@ interface Props extends HTMLAttributes<"a"> {
 	href: string;
 	icon?: ImageMetadata;
 	name: string;
-	workInProgress?: boolean;
 }
 
-const { href, icon, name, workInProgress, ...attributes } = Astro.props;
+const { href, icon, name, ...attributes } = Astro.props;
 ---
 
 <a
 	{...attributes}
-	class:list={["pill", { "with-icon": icon }]}
+	class:list={["pill", "hover-pill", "tinted", { "with-icon": icon }]}
 	href={href}
 	{...externalLinkAttributes(href)}
 >
@@ -34,7 +33,6 @@ const { href, icon, name, workInProgress, ...attributes } = Astro.props;
 		)
 	}
 	<span class="name">{name}</span>
-	{workInProgress && <span class="badge">WIP</span>}
 </a>
 
 <style>
@@ -45,38 +43,10 @@ const { href, icon, name, workInProgress, ...attributes } = Astro.props;
 		gap: 4px;
 		padding: 0 var(--spacing-xs);
 		overflow: hidden;
-		border-radius: 999px;
-		background: rgb(255 255 255 / 5%);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%);
 		color: var(--color-text-strong);
 		font-weight: 600;
 		line-height: 1.6;
 		text-decoration: none;
-		transition:
-			background-color 0.15s ease-in-out,
-			box-shadow 0.15s ease-in-out,
-			scale 0.1s ease-in-out;
-	}
-
-	.pill:hover {
-		background: rgb(255 255 255 / 10%);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%);
-	}
-
-	.pill:active {
-		scale: 0.97;
-	}
-
-	.badge {
-		position: relative;
-		align-self: center;
-		padding: 0 0.25rem;
-		border-radius: var(--radius-sm);
-		background: #f0b232;
-		color: #1a1a1a;
-		font-size: var(--font-size-xs);
-		font-weight: 700;
-		line-height: 1rem;
 	}
 
 	img,

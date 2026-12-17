@@ -134,3 +134,6 @@ dist
 
 # astro generated types
 .astro/
+
+# wrangler local state
+.wrangler/

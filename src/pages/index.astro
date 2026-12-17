@@ -20,192 +20,175 @@ import powerToolsIcon from "~/assets/icons/powertools.svg";
 import discordJsIcon from "~/assets/icons/discordjs.svg";
 import DiscordImageIcon from "~/assets/icons/discord-image.svg";
 import Avatar from "~/components/Avatar.astro";
+import LiveCursors from "~/components/LiveCursors.astro";
 import LinksRow from "~/components/LinksRow.astro";
 import LocalTime from "~/components/LocalTime.astro";
+import VisitorCount from "~/components/VisitorCount.astro";
 import TherianSymbol from "~/assets/icons/therian.svg";
 import hlrVillage from "~/assets/hlr-village.webp";
 ---
 
 <Base title="deniz.blue">
-	<main>
-		<Avatar />
-		<ContentCard>
-			<Box direction="column" gap="calc(var(--spacing-xl) * 2.5)">
-				<Box direction="column" gap="md">
-					<div class="card-corner-art" aria-hidden="true">
-						<TherianSymbol class="therian-watermark" />
-					</div>
+	<Avatar />
+	<ContentCard>
+		<LiveCursors />
+		<Box direction="column" gap="calc(var(--spacing-xl) * 2.5)">
+			<Box direction="column" gap="md">
+				<div class="card-corner-art" aria-hidden="true">
+					<TherianSymbol class="therian-watermark" />
+				</div>
+				<div>
+					<h1>
+						Hi, I'm Deniz!
+					</h1>
+					<p>I do software development, mostly.</p>
+				</div>
+				<div>
+					<LinksRow />
+					<LocalTime />
+				<VisitorCount />
+				</div>
+			</Box>
+
+			<Section title="Events">
+				<p>Spending time with people who share my interests is pretty cool.</p>
+
+				<p>
+					<Image class="line-icon" src={cosIcon} alt="" width={26} height={26} />
+					<Anchor href="https://cos.tsx.lt">CosQR</Anchor>{" "}
+					is my app for swapping socials at cons.
+				</p>
+
+				<Box align="center" gap="sm">
+					<AnimatedCalendarIcon class="events-intro-icon" />
 					<div>
-						<h1>
-							Hi, I'm Deniz!
-						</h1>
-						<p>I do software development, mostly.</p>
-					</div>
-					<div>
-						<LinksRow />
-						<LocalTime />
+						<p>
+							<Anchor href="https://evnt.directory">Open Evnt</Anchor>{" "}
+							is my project aimed at unifying events on the internet.
+						</p>
+						<p>These other projects all work with it:</p>
 					</div>
 				</Box>
 
-				<Section title="Events">
-					<p>Spending time with people who share my interests is pretty cool.</p>
+				<ul class="bullet-list">
+					<li>
+						<Pill
+							href="https://vantage.tsx.lt/android/"
+							icon={vantageIcon}
+							name="Vantage"
+						/>{" "}
+						is my android calendar app.
+					</li>
+					<li>
+						<Pill
+							href="https://protocal.tsx.lt"
+							icon={protoCalIcon}
+							name="ProtoCal"
+						/>{" "}
+						is a discord bot that helps communities arrange meetups.
+					</li>
+				</ul>
+			</Section>
 
-					<p>
-						<Image class="line-icon" src={cosIcon} alt="" width={26} height={26} />
-						<Anchor href="https://cos.tsx.lt">CosQR</Anchor>{" "}
-						is my app for swapping socials at cons.
-					</p>
+			<Section title="Minecraft">
+				<Cogwheels slot="decoration" />
 
-					<Box align="center" gap="sm">
-						<AnimatedCalendarIcon class="events-intro-icon" />
-						<div>
-							<p>
-								<Anchor href="https://evnt.directory">Open Evnt</Anchor>{" "}
-								is my project aimed at unifying events on the internet.
-							</p>
-							<p>These other projects all work with it:</p>
-						</div>
-					</Box>
+				<p>Truly the greatest sandbox game. Here's a list of my shenanigans:</p>
 
-					<ul class="bullet-list">
-						<li>
-							<Pill
-								href="https://vantage.tsx.lt/android/"
-								icon={vantageIcon}
-								name="Vantage"
-							/>{" "}
-							is my android calendar app.
-						</li>
-						<li>
-							<Pill
-								href="https://protocal.tsx.lt"
-								icon={protoCalIcon}
-								name="ProtoCal"
-							/>{" "}
-							is a discord bot that helps communities arrange meetups.
-						</li>
-					</ul>
-				</Section>
+				<ul class="bullet-list">
+					<li>
+						I'm a developer at{" "}
+						<Pill
+							href="https://starsoul.industries"
+							icon={starsoulIcon}
+							name="Starsoul Industries"
+						/>
+						, a modded SMP.
+					</li>
+					<li>
+						Working on{" "}
+						<Anchor href="https://github.com/deniz-blue/mcman">mcman</Anchor>
+						, a tool for setting up servers or modpacks using config files.
+					</li>
+					<li>
+						AI slop'd{" "}
+						<HoverZoomImage image={hlrVillage} caption="Screenshot from a server with zero players using HLR" />
+						<Anchor href="https://github.com/deniz-blue/headless-level-renderer">
+							Headless Level Renderer
+						</Anchor>{" "}
+						- a mod to screenshot/render on a server.
+					</li>
+				</ul>
 
-				<Section title="Minecraft">
-					<Cogwheels slot="decoration" />
+				<p>
+					Here's some{" "}
+					<Anchor href="https://figura-docs.deniz.blue/">unofficial documentation</Anchor>{" "}
+					on the{" "}
+					<Image class="line-icon" src={figuraIcon} alt="" width={26} height={26} densities={[1, 2]} />
+					<Anchor href="https://figuramc.org/">Figura</Anchor>{" "}
+					API - also, yes, thats a copy of my avatar on the top of my site :3
+				</p>
+			</Section>
 
-					<p>Truly the greatest sandbox game. Here's a list of my shenanigans:</p>
+			<Section title="Discord">
+				<p>I make tooling around Discord, such as:</p>
 
-					<ul class="bullet-list">
-						<li>
-							I'm a developer at{" "}
-							<Pill
-								href="https://starsoul.industries"
-								icon={starsoulIcon}
-								name="Starsoul Industries"
-							/>
-							, a modded SMP.
-						</li>
-						<li>
-							Working on{" "}
-							<Anchor href="https://github.com/deniz-blue/mcman">mcman</Anchor>
-							, a tool for setting up servers or modpacks using config files.
-						</li>
-						<li>
-							AI slop'd{" "}
-							<HoverZoomImage image={hlrVillage} caption="Screenshot from a server with zero players using HLR" />
-							<Anchor href="https://github.com/deniz-blue/headless-level-renderer">
-								Headless Level Renderer
-							</Anchor>{" "}
-							- a mod to screenshot/render on a server.
-						</li>
-					</ul>
+				<ul class="bullet-list">
+					<li>
+						<Pill
+							href="https://powertools.tsx.lt"
+							icon={powerToolsIcon}
+							name="PowerTools"
+						/>{" "}
+						- A discord bot with some useful unique features.
+					</li>
+					<li>
+						A custom{" "}
+						<Anchor href="https://github.com/deniz-blue/discordjsx">
+							<span class="jsx">React</span> renderer
+						</Anchor>{" "}
+						for{" "}
+						<Image class="line-icon" src={discordJsIcon} alt="" width={26} height={26} />
+						<Anchor href="https://discord.js.org">discord.js</Anchor>{" "}
+						bots.
+					</li>
+					<li>
+						A{" "}
+						<DiscordMention href="https://github.com/deniz-blue/discord-archiver">discord-archiver</DiscordMention>{" "}
+						tool.
+					</li>
+					<li>
+						Website/CLI to{" "}
+						<DiscordImageIcon class="line-icon" aria-hidden="true" />
+						<Anchor href="https://github.com/deniz-blue/discord-message-renderer">
+							render message data
+						</Anchor>{" "}
+						as images.
+					</li>
+				</ul>
+			</Section>
 
-					<p>
-						Here's some{" "}
-						<Anchor href="https://figura-docs.deniz.blue/">unofficial documentation</Anchor>{" "}
-						on the{" "}
-						<Image class="line-icon" src={figuraIcon} alt="" width={26} height={26} densities={[1, 2]} />
-						<Anchor href="https://figuramc.org/">Figura</Anchor>{" "}
-						API - also, yes, thats a copy of my avatar on the top of my site :3
-					</p>
-				</Section>
+			<Section title="Linux">
+				<CompositorWindows slot="decoration" />
 
-				<Section title="Discord">
-					<p>I make tooling around Discord, such as:</p>
+				<p>The second greatest sandbox game. The customizability is quite amazing.</p>
 
-					<ul class="bullet-list">
-						<li>
-							<Pill
-								href="https://powertools.tsx.lt"
-								icon={powerToolsIcon}
-								name="PowerTools"
-							/>{" "}
-							- A discord bot with some useful unique features.
-						</li>
-						<li>
-							A custom{" "}
-							<Anchor href="https://github.com/deniz-blue/discordjsx">
-								<span class="jsx">React</span> renderer
-							</Anchor>{" "}
-							for{" "}
-							<Image class="line-icon" src={discordJsIcon} alt="" width={26} height={26} />
-							<Anchor href="https://discord.js.org">discord.js</Anchor>{" "}
-							bots.
-						</li>
-						<li>
-							A{" "}
-							<DiscordMention href="https://github.com/deniz-blue/discord-archiver">discord-archiver</DiscordMention>{" "}
-							tool.
-						</li>
-						<li>
-							Website/CLI to{" "}
-							<DiscordImageIcon class="line-icon" aria-hidden="true" />
-							<Anchor href="https://github.com/deniz-blue/discord-message-renderer">
-								render message data
-							</Anchor>{" "}
-							as images.
-						</li>
-					</ul>
-				</Section>
-
-				<Section title="Linux">
-					<CompositorWindows slot="decoration" />
-
-					<p>The second greatest sandbox game. The customizability is quite amazing.</p>
-
-					<ul class="bullet-list">
-						<li>
-							I use my own compositor,{" "}
-							<Anchor href="https://hazel.deniz.blue">Hazel</Anchor>.
-						</li>
-						<li>
-							<Anchor href="https://github.com/deniz-blue/wayharness">wayharness</Anchor>{" "}
-							can help you test or automate wayland apps headlessly.
-						</li>
-					</ul>
-				</Section>
-			</Box>
-		</ContentCard>
-	</main>
+				<ul class="bullet-list">
+					<li>
+						I use my own compositor,{" "}
+						<Anchor href="https://hazel.deniz.blue">Hazel</Anchor>.
+					</li>
+					<li>
+						<Anchor href="https://github.com/deniz-blue/wayharness">wayharness</Anchor>{" "}
+						can help you test or automate wayland apps headlessly.
+					</li>
+				</ul>
+			</Section>
+		</Box>
+	</ContentCard>
 </Base>
 
 <style>
-	main {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		box-sizing: border-box;
-		max-width: 1140px;
-		min-height: 100vh;
-		margin: 0 auto;
-		padding: calc(1.5 * var(--spacing-xl)) var(--spacing-md) 50vh;
-	}
-
-	@media (width < 33.75rem) {
-		main {
-			padding-inline: var(--spacing-xs);
-		}
-	}
-
 	h1 {
 		margin: 0;
 		color: var(--color-text-strong);

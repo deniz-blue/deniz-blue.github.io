@@ -1,8 +1,144 @@
-<div class="screen" aria-hidden="true">
-	<div class="window first"></div>
-	<div class="window second"></div>
-	<div class="window third"></div>
+---
+const LOOP_SECONDS = 12.8;
+
+const INSET = {
+	centre: "24% 28% 24% 28%",
+	top: "6% 28% 42% 28%",
+	fullscreen: "6% 4% 6% 4%",
+	left: "6% 51.5% 6% 4%",
+	right: "6% 4% 6% 51.5%",
+	topRight: "6% 4% 51.5% 51.5%",
+	bottomRight: "51.5% 4% 6% 51.5%",
+	floatingLeft: "22% 30% 30% 22%",
+	floatingRight: "20% 22% 28% 36%",
+};
+
+type Look = "tiled" | "tiled-focused" | "floating-focused";
+
+interface Placement {
+	inset: string;
+	look: Look;
+}
+
+interface Pose extends Placement {
+	from: number;
+	to: number;
+	hidden?: boolean;
+}
+
+interface Spin {
+	from: number;
+	to: number;
+	laps: number;
+	radiusX: number;
+	radiusY: number;
+	steps: number;
+}
+
+interface CompositorWindow {
+	poses: Pose[];
+	rest: Placement;
+	spin?: Spin;
+}
+
+const windows: CompositorWindow[] = [
+	{
+		poses: [
+			{ from: 0, to: 0.4, inset: INSET.centre, look: "floating-focused", hidden: true },
+			{ from: 0.8, to: 1.4, inset: INSET.centre, look: "floating-focused" },
+			{ from: 2, to: 2.4, inset: INSET.top, look: "floating-focused" },
+			{ from: 2.8, to: 3.6, inset: INSET.fullscreen, look: "tiled-focused" },
+			{ from: 4, to: 10.8, inset: INSET.left, look: "tiled" },
+			{ from: 11.2, to: 12, inset: INSET.fullscreen, look: "tiled-focused" },
+			{ from: 12.4, to: 12.8, inset: INSET.fullscreen, look: "tiled-focused", hidden: true },
+		],
+		rest: { inset: INSET.left, look: "tiled" },
+	},
+	{
+		poses: [
+			{ from: 0, to: 3.6, inset: INSET.right, look: "tiled-focused", hidden: true },
+			{ from: 4, to: 4.8, inset: INSET.right, look: "tiled-focused" },
+			{ from: 5.2, to: 7.2, inset: INSET.right, look: "tiled" },
+			{ from: 7.6, to: 8.4, inset: INSET.topRight, look: "tiled" },
+			{ from: 8.8, to: 9.6, inset: INSET.floatingRight, look: "floating-focused" },
+			{ from: 10, to: 12.8, inset: INSET.floatingRight, look: "floating-focused", hidden: true },
+		],
+		rest: { inset: INSET.right, look: "tiled" },
+	},
+	{
+		poses: [
+			{ from: 0, to: 4.8, inset: INSET.floatingLeft, look: "floating-focused", hidden: true },
+			{ from: 5.2, to: 7.2, inset: INSET.floatingLeft, look: "floating-focused" },
+			{ from: 7.6, to: 8.4, inset: INSET.bottomRight, look: "tiled-focused" },
+			{ from: 8.8, to: 9.6, inset: INSET.right, look: "tiled" },
+			{ from: 10, to: 10.8, inset: INSET.right, look: "tiled-focused" },
+			{ from: 11.2, to: 12.8, inset: INSET.right, look: "tiled-focused", hidden: true },
+		],
+		rest: { inset: INSET.floatingLeft, look: "floating-focused" },
+		spin: { from: 5.6, to: 7.2, laps: 2, radiusX: 12, radiusY: 7, steps: 24 },
+	},
+];
+
+const percent = (seconds: number) => `${+((seconds / LOOP_SECONDS) * 100).toFixed(2)}%`;
+const smoothstep = (t: number) => t * t * (3 - 2 * t);
+
+const poseKeyframes = (name: string, poses: Pose[]) =>
+	`@keyframes ${name} {${poses
+		.map(
+			({ from, to, inset, look, hidden }) =>
+				`${percent(from)}, ${percent(to)} {
+					inset: ${inset};
+					opacity: ${hidden ? 0 : 1};
+					scale: ${hidden ? 0.8 : 1};
+					box-shadow: var(--${look});
+					z-index: ${look === "floating-focused" ? 2 : 0};
+				}`,
+		)
+		.join("")}}`;
+
+const spinKeyframes = (name: string, { from, to, laps, radiusX, radiusY, steps }: Spin) => {
+	const points = Array.from({ length: steps - 1 }, (_, index) => {
+		const progress = (index + 1) / steps;
+		const angle = 2 * Math.PI * laps * smoothstep(progress);
+		const x = radiusX * Math.sin(angle);
+		const y = -radiusY * (1 - Math.cos(angle));
+		return `${percent(from + progress * (to - from))} { translate: ${x.toFixed(2)}px ${y.toFixed(2)}px; }`;
+	});
+	return `@keyframes ${name} {
+		0%, ${percent(from)} { translate: 0 0; }
+		${points.join("")}
+		${percent(to)}, 100% { translate: 0 0; }
+	}`;
+};
+
+const animated = windows.map(({ poses, rest, spin }, index) => {
+	const name = `compositor-window-${index}`;
+	return {
+		rest,
+		keyframes: poseKeyframes(name, poses) + (spin ? spinKeyframes(`${name}-spin`, spin) : ""),
+		animationNames: spin ? `${name}, ${name}-spin` : name,
+		timingFunctions: spin ? "ease-in-out, linear" : "ease-in-out",
+	};
+});
+---
+
+<div class="screen" style={{ "--loop-duration": `${LOOP_SECONDS}s` }} aria-hidden="true">
+	{
+		animated.map(({ rest, animationNames, timingFunctions }) => (
+			<div
+				class="window"
+				style={{
+					inset: rest.inset,
+					"box-shadow": `var(--${rest.look})`,
+					"--animation-names": animationNames,
+					"--timing-functions": timingFunctions,
+				}}
+			/>
+		))
+	}
 </div>
+
+<style is:inline set:html={animated.map(({ keyframes }) => keyframes).join("")}></style>
 
 <style>
 	.screen {
@@ -23,292 +159,10 @@
 		position: absolute;
 		border-radius: 3px;
 		background: #25222d;
-		box-shadow: var(--tiled);
-		animation-duration: 12.8s;
-		animation-timing-function: ease-in-out;
+		animation-name: var(--animation-names);
+		animation-duration: var(--loop-duration);
+		animation-timing-function: var(--timing-functions);
 		animation-iteration-count: infinite;
-	}
-
-	.first {
-		inset: 6% 51.5% 6% 4%;
-		animation-name: first-window;
-	}
-
-	.second {
-		inset: 6% 4% 6% 51.5%;
-		animation-name: second-window;
-	}
-
-	.third {
-		inset: 22% 30% 30% 22%;
-		box-shadow: var(--floating-focused);
-		animation-name: third-window, third-window-spin;
-		animation-timing-function: ease-in-out, linear;
-	}
-
-	@keyframes first-window {
-		0%,
-		3.12% {
-			inset: 24% 28% 24% 28%;
-			opacity: 0;
-			scale: 0.8;
-			box-shadow: var(--floating-focused);
-		}
-
-		6.25%,
-		10.94% {
-			inset: 24% 28% 24% 28%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--floating-focused);
-		}
-
-		15.62%,
-		18.75% {
-			inset: 6% 28% 42% 28%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--floating-focused);
-		}
-
-		21.87%,
-		28.12% {
-			inset: 6% 4% 6% 4%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--tiled-focused);
-		}
-
-		31.25%,
-		84.38% {
-			inset: 6% 51.5% 6% 4%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--tiled);
-		}
-
-		87.5%,
-		93.75% {
-			inset: 6% 4% 6% 4%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--tiled-focused);
-		}
-
-		96.88%,
-		100% {
-			inset: 6% 4% 6% 4%;
-			opacity: 0;
-			scale: 0.8;
-			box-shadow: var(--tiled-focused);
-		}
-	}
-
-	@keyframes second-window {
-		0%,
-		28.12% {
-			inset: 6% 4% 6% 51.5%;
-			opacity: 0;
-			scale: 0.8;
-			box-shadow: var(--tiled-focused);
-		}
-
-		31.25%,
-		37.5% {
-			inset: 6% 4% 6% 51.5%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--tiled-focused);
-		}
-
-		40.62%,
-		56.25% {
-			inset: 6% 4% 6% 51.5%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--tiled);
-		}
-
-		59.37%,
-		65.62% {
-			inset: 6% 4% 51.5% 51.5%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--tiled);
-			z-index: 0;
-		}
-
-		68.75%,
-		75% {
-			inset: 20% 22% 28% 36%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--floating-focused);
-			z-index: 2;
-		}
-
-		78.12%,
-		100% {
-			inset: 20% 22% 28% 36%;
-			opacity: 0;
-			scale: 0.8;
-			box-shadow: var(--floating-focused);
-			z-index: 2;
-		}
-	}
-
-	@keyframes third-window {
-		0%,
-		37.5% {
-			inset: 22% 30% 30% 22%;
-			opacity: 0;
-			scale: 0.8;
-			box-shadow: var(--floating-focused);
-		}
-
-		40.62%,
-		56.25% {
-			inset: 22% 30% 30% 22%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--floating-focused);
-		}
-
-		59.37%,
-		65.62% {
-			inset: 51.5% 4% 6% 51.5%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--tiled-focused);
-		}
-
-		68.75%,
-		75% {
-			inset: 6% 4% 6% 51.5%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--tiled);
-		}
-
-		78.12%,
-		84.38% {
-			inset: 6% 4% 6% 51.5%;
-			opacity: 1;
-			scale: 1;
-			box-shadow: var(--tiled-focused);
-		}
-
-		87.5%,
-		100% {
-			inset: 6% 4% 6% 51.5%;
-			opacity: 0;
-			scale: 0.8;
-			box-shadow: var(--tiled-focused);
-		}
-	}
-
-	@keyframes third-window-spin {
-		0%,
-		43.75% {
-			translate: 0 0;
-		}
-
-		44.27% {
-			translate: 0.76px -0.01px;
-		}
-
-		44.79% {
-			translate: 2.94px -0.21px;
-		}
-
-		45.31% {
-			translate: 6.17px -1.00px;
-		}
-
-		45.83% {
-			translate: 9.63px -2.82px;
-		}
-
-		46.35% {
-			translate: 11.84px -5.87px;
-		}
-
-		46.88% {
-			translate: 11.09px -9.68px;
-		}
-
-		47.4% {
-			translate: 6.36px -12.94px;
-		}
-
-		47.92% {
-			translate: -1.39px -13.95px;
-		}
-
-		48.44% {
-			translate: -8.89px -11.70px;
-		}
-
-		48.96% {
-			translate: -12.00px -6.90px;
-		}
-
-		49.48% {
-			translate: -8.47px -2.04px;
-		}
-
-		50% {
-			translate: 0 0;
-		}
-
-		50.52% {
-			translate: 8.47px -2.04px;
-		}
-
-		51.04% {
-			translate: 12.00px -6.90px;
-		}
-
-		51.56% {
-			translate: 8.89px -11.70px;
-		}
-
-		52.08% {
-			translate: 1.39px -13.95px;
-		}
-
-		52.6% {
-			translate: -6.36px -12.94px;
-		}
-
-		53.12% {
-			translate: -11.09px -9.68px;
-		}
-
-		53.65% {
-			translate: -11.84px -5.87px;
-		}
-
-		54.17% {
-			translate: -9.63px -2.82px;
-		}
-
-		54.69% {
-			translate: -6.17px -1.00px;
-		}
-
-		55.21% {
-			translate: -2.94px -0.21px;
-		}
-
-		55.73% {
-			translate: -0.76px -0.01px;
-		}
-
-		56.25%,
-		100% {
-			translate: 0 0;
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

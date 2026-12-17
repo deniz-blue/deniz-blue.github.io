@@ -16,12 +16,12 @@ const links = [
 	{
 		links.map(({ name, href, email, copy, icon: Icon }) =>
 			copy === undefined ? (
-				<a href={href} data-email-base64={email && btoa(email)} {...externalLinkAttributes(href)}>
+				<a class="hover-pill" href={href} data-email-base64={email && btoa(email)} {...externalLinkAttributes(href)}>
 					<Icon class="icon" aria-hidden="true" />
 					{name}
 				</a>
 			) : (
-				<button type="button" data-copy={copy} title={`Copy ${copy}`}>
+				<button class="hover-pill" type="button" data-copy={copy} title={`Copy ${copy}`}>
 					<Icon class="icon" aria-hidden="true" />
 					<span class="name">{name}</span>
 					<span class="copied" aria-hidden="true"></span>
@@ -100,18 +100,12 @@ const links = [
 		gap: 0.3rem;
 		padding: 0 var(--link-padding);
 		border: 0;
-		border-radius: 999px;
 		background: none;
 		color: var(--color-text);
 		font: inherit;
 		line-height: 1.6;
 		text-decoration: none;
 		cursor: pointer;
-		transition:
-			color 0.15s ease-in-out,
-			background-color 0.15s ease-in-out,
-			box-shadow 0.15s ease-in-out,
-			scale 0.1s ease-in-out;
 	}
 
 	.icon {
@@ -123,14 +117,7 @@ const links = [
 
 	a:hover,
 	button:hover {
-		background: rgb(255 255 255 / 10%);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%);
 		color: var(--color-text-strong);
-	}
-
-	a:active,
-	button:active {
-		scale: 0.97;
 	}
 
 	a:hover .icon,

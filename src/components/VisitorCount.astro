@@ -1,0 +1,55 @@
+---
+import Box from "~/components/Box.astro";
+import PointerIcon from "~/assets/icons/tabler/pointer.svg";
+---
+
+<Box as="p" class="visitor-count" data-visitor-count align="center" gap="0.3rem">
+	<PointerIcon class="icon" aria-hidden="true" />
+	<span class="text"></span>
+</Box>
+
+<script>
+	import { onPresenceClose, onPresenceMessage } from "~/scripts/presence";
+
+	const line = document.querySelector<HTMLElement>("[data-visitor-count]")!;
+	const text = line.querySelector<HTMLElement>(".text")!;
+
+	const showCount = (count: number) => {
+		line.classList.toggle("shown", count > 1);
+		if (count > 1) text.textContent = `${count} viewing this page`;
+	};
+
+	onPresenceMessage((message) => {
+		if (message.type === "visitors") showCount(message.count);
+	});
+	onPresenceClose(() => showCount(0));
+</script>
+
+<style>
+	.visitor-count {
+		opacity: 0;
+		visibility: hidden;
+		color: var(--color-text-dim);
+		font-variant-numeric: tabular-nums;
+		transition:
+			opacity 0.3s ease-in-out,
+			visibility 0.3s ease-in-out;
+	}
+
+	.visitor-count.shown {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.icon {
+		flex-shrink: 0;
+		width: 1.125em;
+		height: 1.125em;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.visitor-count {
+			transition: none;
+		}
+	}
+</style>
