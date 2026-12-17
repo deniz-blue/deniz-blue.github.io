@@ -1,0 +1,30 @@
+---
+import { externalLinkAttributes } from "~/scripts/links";
+
+interface Props {
+	href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a class="mention" href={href} {...externalLinkAttributes(href)}><slot /></a>
+
+<style>
+	.mention {
+		padding: 0 2px;
+		border-radius: 3px;
+		background: rgb(88 101 242 / 30%);
+		color: #c9cdfb;
+		font-weight: 500;
+		text-decoration: none;
+		transition:
+			background-color 0.15s ease-in-out,
+			color 0.15s ease-in-out;
+	}
+
+	.mention:hover {
+		background: #5865f2;
+		color: #fff;
+	}
+</style>

@@ -1,0 +1,48 @@
+---
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+const id = title
+	.toLowerCase()
+	.replace(/[^a-z0-9]+/g, "-")
+	.replace(/^-|-$/g, "");
+---
+
+<section>
+	{
+		Astro.slots.has("decoration") && (
+			<div class="decoration">
+				<slot name="decoration" />
+			</div>
+		)
+	}
+	<h2 id={id}>{title}</h2>
+	<slot />
+</section>
+
+<style>
+	h2 {
+		margin: 0;
+		color: var(--color-text-strong);
+		font-size: var(--font-size-lg);
+		font-weight: 700;
+		scroll-margin-top: var(--spacing-xl);
+	}
+
+	h2::before {
+		content: "#" / "";
+		margin-right: 0.4em;
+		color: var(--color-primary);
+	}
+
+	h2 ~ :global(*) {
+		margin-top: var(--spacing-md);
+	}
+
+	.decoration {
+		float: right;
+		margin-left: var(--spacing-md);
+	}
+</style>

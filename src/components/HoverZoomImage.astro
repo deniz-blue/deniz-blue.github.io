@@ -1,0 +1,80 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+	image: ImageMetadata;
+	caption: string;
+}
+
+const { image, caption } = Astro.props;
+---
+
+<span class="hover-zoom-image">
+	<Image src={image} alt="" width={320} height={180} densities={[1, 2]} />
+	<span class="caption">{caption}</span>
+</span>
+
+<style>
+	.hover-zoom-image {
+		--zoom: 6.25;
+		position: relative;
+		display: inline-block;
+		margin-right: 0.25em;
+		vertical-align: middle;
+	}
+
+	.hover-zoom-image:hover {
+		z-index: 1;
+	}
+
+	img {
+		display: block;
+		width: auto;
+		height: 1.6em;
+		border-radius: 2px;
+		transform-origin: left bottom;
+		transition:
+			scale 0.2s ease-in-out,
+			border-radius 0.2s ease-in-out;
+	}
+
+	.hover-zoom-image:hover img {
+		scale: var(--zoom);
+		border-bottom-right-radius: 0;
+		border-bottom-left-radius: 0;
+	}
+
+	.caption {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		box-sizing: border-box;
+		width: calc(100% * var(--zoom));
+		padding: var(--spacing-xs) var(--spacing-sm);
+		border-radius: 0 0 calc(2px * var(--zoom)) calc(2px * var(--zoom));
+		background: rgb(17 18 20 / 85%);
+		backdrop-filter: blur(8px);
+		box-shadow: 0 4px 12px rgb(0 0 0 / 40%);
+		color: var(--color-text);
+		font-size: var(--font-size-sm);
+		line-height: 1.4;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 0.2s ease-in-out,
+			visibility 0.2s ease-in-out;
+	}
+
+	.hover-zoom-image:hover .caption {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		img,
+		.caption {
+			transition: none;
+		}
+	}
+</style>

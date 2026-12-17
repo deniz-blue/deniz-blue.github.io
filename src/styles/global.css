@@ -18,19 +18,12 @@
 	--spacing-lg: 1.25rem;
 	--spacing-xl: 2rem;
 
-	--radius-xs: 0.125rem;
 	--radius-sm: 0.25rem;
 	--radius-md: 0.5rem;
-	--radius-lg: 1rem;
-	--radius-xl: 2rem;
 
 	--icon-size: calc(1.6em - 2px);
 
-	--container-size-xs: 33.75rem;
 	--container-size-sm: 45rem;
-	--container-size-md: 60rem;
-	--container-size-lg: 71.25rem;
-	--container-size-xl: 82.5rem;
 }
 
 html,
@@ -53,11 +46,4 @@ body {
 
 p {
 	margin: 0;
-}
-
-[data-off-screen],
-[data-off-screen] *,
-[data-off-screen] *::before,
-[data-off-screen] *::after {
-	animation-play-state: paused !important;
 }

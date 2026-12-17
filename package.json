@@ -18,11 +18,9 @@
 		"convert-avatar": "node tools/avatar/convert.ts"
 	},
 	"dependencies": {
-		"astro": "^7.3.5",
-		"matter-js": "^0.20.0"
+		"astro": "^7.3.5"
 	},
 	"devDependencies": {
-		"@types/matter-js": "^0.20.2",
 		"oxfmt": "^0.77.0",
 		"oxlint": "^1.82.0",
 		"sharp": "^0.35.5",
