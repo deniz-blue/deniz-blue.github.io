@@ -15,6 +15,7 @@
 		"dev:worker": "wrangler dev",
 		"build": "astro build",
 		"preview": "astro preview",
+		"deploy": "astro build && wrangler deploy",
 		"astro": "astro",
 		"convert-avatar": "node tools/avatar/convert.ts"
 	},
