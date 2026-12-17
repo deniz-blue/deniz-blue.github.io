@@ -1,0 +1,40 @@
+---
+import Base from "~/layouts/Base.astro";
+import ContentCard from "~/components/ContentCard.astro";
+import Anchor from "~/components/Anchor.astro";
+import Box from "~/components/Box.astro";
+import { getPosts } from "~/scripts/posts";
+
+const posts = await getPosts();
+---
+
+<Base title="Blog - deniz.blue">
+	<ContentCard>
+		<Box direction="column" gap="md">
+			<p><Anchor href="/">← Home</Anchor></p>
+			<h1>Blog</h1>
+			<ul>
+				{posts.map(({ id, title }) => <li><Anchor href={`/blog/${id}/`}>{title}</Anchor></li>)}
+			</ul>
+		</Box>
+	</ContentCard>
+</Base>
+
+<style>
+	h1 {
+		margin: 0;
+		color: var(--color-text-strong);
+		font-size: var(--font-size-xl);
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	ul {
+		margin: 0;
+		padding-left: 1.25em;
+	}
+
+	li + li {
+		margin-top: var(--spacing-xs);
+	}
+</style>

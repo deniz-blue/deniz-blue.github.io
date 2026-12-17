@@ -2,6 +2,9 @@ import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
 	site: "https://deniz.blue",
+	markdown: {
+		shikiConfig: { themes: { dark: "github-dark" }, defaultColor: false },
+	},
 	vite: {
 		server: {
 			proxy: {

@@ -1,0 +1,25 @@
+---
+import Base from "~/layouts/Base.astro";
+import ContentCard from "~/components/ContentCard.astro";
+import Anchor from "~/components/Anchor.astro";
+import Box from "~/components/Box.astro";
+import Prose from "~/components/Prose.astro";
+import { getPosts } from "~/scripts/posts";
+
+export const getStaticPaths = async () =>
+	(await getPosts()).map((post) => ({ params: { id: post.id }, props: post }));
+
+const { title, Content } = Astro.props;
+---
+
+<Base title={`${title} - deniz.blue`}>
+	<ContentCard>
+		<Box gap="md">
+			<Anchor href="/">← Home</Anchor>
+			<Anchor href="/blog/">Blog</Anchor>
+		</Box>
+		<Prose>
+			<Content />
+		</Prose>
+	</ContentCard>
+</Base>
