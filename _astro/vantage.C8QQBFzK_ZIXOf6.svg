@@ -1,0 +1,40 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 24 24"
+	width="24"
+	height="24"
+	preserveAspectRatio="none"
+	fill="none"
+	stroke="currentColor"
+	stroke-width="1.5"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+>
+	<circle cx="12" cy="12" r="12" fill="#0f0f11" stroke="none" />
+	<mask id="mask">
+		<circle r="11.25" cx="12" cy="12" fill="white" stroke="none" />
+		<circle r="9.75" cx="12" cy="12" fill="black" stroke="none" />
+	</mask>
+	<foreignObject
+		x="0"
+		y="0"
+		width="24"
+		height="24"
+		mask="url(#mask)"
+	>
+		<div
+			xmlns="http://www.w3.org/1999/xhtml"
+			style="
+            background-image: conic-gradient(from 270deg, #ff4800 10%, #dfd902 35%, #20dc68, #0092f4, #da54d8 72% 75%, #ff4800 95%);
+            width: 100%;
+            height: 100%;
+            "
+		/>
+	</foreignObject>
+	<g stroke="#e8e8ea">
+		<rect x="6" y="7" width="12" height="11" rx="2.4" />
+		<path d="M6 10.8h12" />
+		<path d="M9.2 5.5v3" />
+		<path d="M14.8 5.5v3" />
+	</g>
+</svg>

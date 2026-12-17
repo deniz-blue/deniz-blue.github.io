@@ -1,0 +1,1 @@
+import{n as e,t}from"./presence.DNGezAd6.js";var n=document.querySelector(`[data-visitor-count]`),r=n.querySelector(`.text`),i=e=>{n.classList.toggle(`shown`,e>1),e>1&&(r.textContent=`${e} viewing this page`)};e(e=>{e.type===`visitors`&&i(e.count)}),t(()=>i(0));
