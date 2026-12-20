@@ -30,20 +30,26 @@ const handDegrees = myClockHandDegrees(new Date());
 		myClockHandDegrees,
 	} from "~/scripts/localTime";
 
-	const time = document.querySelector<HTMLElement>(".local-time .time")!;
-	const hourHand = document.querySelector<SVGElement>(".local-time .hour-hand")!;
-	const minuteHand = document.querySelector<SVGElement>(".local-time .minute-hand")!;
+	let nextUpdate: ReturnType<typeof setTimeout> | undefined;
 
-	const update = () => {
-		const now = new Date();
-		const handDegrees = myClockHandDegrees(now);
-		hourHand.style.rotate = `${handDegrees.hour}deg`;
-		minuteHand.style.rotate = `${handDegrees.minute}deg`;
-		time.textContent = `${describeMyLocalTime(now)}, ${describeDifferenceFromVisitor(now)}`;
-		setTimeout(update, millisecondsToNextMinute(now));
-	};
+	document.addEventListener("astro:page-load", () => {
+		clearTimeout(nextUpdate);
+		const time = document.querySelector<HTMLElement>(".local-time .time");
+		const hourHand = document.querySelector<SVGElement>(".local-time .hour-hand");
+		const minuteHand = document.querySelector<SVGElement>(".local-time .minute-hand");
+		if (!time || !hourHand || !minuteHand) return;
 
-	update();
+		const update = () => {
+			const now = new Date();
+			const handDegrees = myClockHandDegrees(now);
+			hourHand.style.rotate = `${handDegrees.hour}deg`;
+			minuteHand.style.rotate = `${handDegrees.minute}deg`;
+			time.textContent = `${describeMyLocalTime(now)}, ${describeDifferenceFromVisitor(now)}`;
+			nextUpdate = setTimeout(update, millisecondsToNextMinute(now));
+		};
+
+		update();
+	});
 </script>
 
 <style>

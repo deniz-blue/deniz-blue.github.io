@@ -1,0 +1,26 @@
+---
+import BlogHomeLink from "~/components/BlogHomeLink.astro";
+import ListIcon from "~/assets/icons/tabler/list.svg";
+---
+
+<div class="blog-nav">
+	<BlogHomeLink />
+	<button class="hover-pill icon-link tinted posts-button" type="button" popovertarget="blog-posts">
+		<ListIcon class="icon" aria-hidden="true" />
+		Posts
+	</button>
+</div>
+
+<style>
+	.blog-nav {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	@media (width >= 71rem) {
+		.blog-nav {
+			display: none;
+		}
+	}
+</style>

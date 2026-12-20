@@ -1,8 +1,8 @@
 ---
 import Base from "~/layouts/Base.astro";
-import ContentCard from "~/components/ContentCard.astro";
 import Prose from "~/components/Prose.astro";
-import BlogSidebar from "~/components/BlogSidebar.astro";
+import BlogNav from "~/components/BlogNav.astro";
+import BlogPostList from "~/components/BlogPostList.astro";
 import AdjacentPosts from "~/components/AdjacentPosts.astro";
 import { getPosts, type Post } from "~/scripts/posts";
 
@@ -22,30 +22,10 @@ const index = posts.findIndex(({ id }) => id === post.id);
 ---
 
 <Base title={`${title} - deniz.blue`}>
-	<div class="blog-layout">
-		<BlogSidebar posts={posts} currentId={post.id} />
-		<ContentCard>
-			<Prose>
-				<Content />
-			</Prose>
-			<AdjacentPosts older={posts[index + 1]} newer={posts[index - 1]} />
-		</ContentCard>
-	</div>
+	<BlogPostList slot="beside-card" posts={posts} currentId={post.id} />
+	<BlogNav />
+	<Prose>
+		<Content />
+	</Prose>
+	<AdjacentPosts older={posts[index + 1]} newer={posts[index - 1]} />
 </Base>
-
-<style>
-	.blog-layout {
-		display: grid;
-		grid-template-columns: minmax(0, var(--container-size-sm));
-		justify-content: center;
-		gap: var(--spacing-sm);
-		width: 100%;
-	}
-
-	@media (width >= 71rem) {
-		.blog-layout {
-			grid-template-columns: minmax(0, 1fr) minmax(0, var(--container-size-sm)) minmax(0, 1fr);
-			gap: var(--spacing-md);
-		}
-	}
-</style>

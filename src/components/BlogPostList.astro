@@ -1,7 +1,5 @@
 ---
-import ArrowLeftIcon from "~/assets/icons/tabler/arrow-left.svg";
-import HomeIcon from "~/assets/icons/tabler/home.svg";
-import ListIcon from "~/assets/icons/tabler/list.svg";
+import BlogHomeLink from "~/components/BlogHomeLink.astro";
 import type { Post } from "~/scripts/posts";
 
 interface Props {
@@ -13,15 +11,9 @@ const { posts, currentId } = Astro.props;
 ---
 
 <div class="blog-sidebar">
-	<a class="hover-pill icon-link home" href="/">
-		<ArrowLeftIcon class="icon" aria-hidden="true" />
-		<HomeIcon class="icon" aria-hidden="true" />
-		Home
-	</a>
-	<button class="hover-pill icon-link tinted posts-button" type="button" popovertarget="blog-posts">
-		<ListIcon class="icon" aria-hidden="true" />
-		Posts
-	</button>
+	<div class="sidebar-home">
+		<BlogHomeLink />
+	</div>
 	<nav id="blog-posts" popover aria-labelledby="blog-posts-heading">
 		<p class="heading" id="blog-posts-heading">Posts</p>
 		<ul>
@@ -48,28 +40,25 @@ const { posts, currentId } = Astro.props;
 		clip.style.setProperty("--marquee-duration", `${1 + distance / 30}s`);
 	};
 
-	const clips = [...document.querySelectorAll<HTMLElement>("[data-marquee]")];
 	const observer = new ResizeObserver((entries) => {
 		for (const entry of entries) measureMarquee(entry.target as HTMLElement);
 	});
-	for (const clip of clips) observer.observe(clip);
-	document.fonts.ready.then(() => clips.forEach(measureMarquee));
 
-	const drawer = document.querySelector<HTMLElement>("#blog-posts")!;
+	document.addEventListener("astro:page-load", () => {
+		const clips = [...document.querySelectorAll<HTMLElement>("[data-marquee]")];
+		for (const clip of clips) observer.observe(clip);
+		document.fonts.ready.then(() => clips.forEach(measureMarquee));
+	});
+
 	matchMedia("(width >= 71rem)").addEventListener("change", (event) => {
-		if (event.matches && drawer.matches(":popover-open")) drawer.hidePopover();
+		const drawer = document.querySelector<HTMLElement>("#blog-posts");
+		if (event.matches && drawer?.matches(":popover-open")) drawer.hidePopover();
 	});
 </script>
 
 <style>
-	.blog-sidebar {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-	}
-
-	.home {
-		margin-left: calc(-1 * var(--link-padding));
+	.sidebar-home {
+		display: none;
 	}
 
 	.heading {
@@ -197,18 +186,13 @@ const { posts, currentId } = Astro.props;
 		.blog-sidebar {
 			position: sticky;
 			top: var(--spacing-xl);
+			display: flex;
 			flex-direction: column;
-			align-items: stretch;
-			align-self: start;
 			gap: var(--spacing-sm);
 		}
 
-		.home {
-			align-self: start;
-		}
-
-		.posts-button {
-			display: none;
+		.sidebar-home {
+			display: flex;
 		}
 
 		nav[popover] {

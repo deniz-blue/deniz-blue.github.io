@@ -1,0 +1,17 @@
+---
+import ArrowLeftIcon from "~/assets/icons/tabler/arrow-left.svg";
+import HomeIcon from "~/assets/icons/tabler/home.svg";
+---
+
+<a class="hover-pill icon-link home" href="/">
+	<ArrowLeftIcon class="icon" aria-hidden="true" />
+	<HomeIcon class="icon" aria-hidden="true" />
+	Home
+</a>
+
+<style>
+	.home {
+		align-self: start;
+		margin-left: calc(-1 * var(--link-padding));
+	}
+</style>

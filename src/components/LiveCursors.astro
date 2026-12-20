@@ -44,10 +44,9 @@
 	const SEND_INTERVAL_MS = 50;
 
 	const layer = document.querySelector<HTMLElement>("[data-live-cursors]");
-	const card = layer?.closest<HTMLElement>(".content-card");
 	const template = layer?.querySelector("template");
 
-	if (layer && card && template) {
+	if (layer && template) {
 		const remotes = new Map<string, { element: SVGElement; smoother: PerfectCursor }>();
 		const addRemote = (id: string, hue: number) => {
 			const element = template.content.firstElementChild!.cloneNode(true) as SVGElement;
@@ -107,6 +106,8 @@
 
 		const queuePointer = () => {
 			if (!pointer) return;
+			const card = layer.closest<HTMLElement>(".content-card");
+			if (!card) return;
 			const rect = card.getBoundingClientRect();
 			queue({
 				type: "move",

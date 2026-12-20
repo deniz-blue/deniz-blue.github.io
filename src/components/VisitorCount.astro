@@ -11,18 +11,25 @@ import PointerIcon from "~/assets/icons/tabler/pointer.svg";
 <script>
 	import { onPresenceClose, onPresenceMessage } from "~/scripts/presence";
 
-	const line = document.querySelector<HTMLElement>("[data-visitor-count]")!;
-	const text = line.querySelector<HTMLElement>(".text")!;
+	let visitors = 0;
 
-	const showCount = (count: number) => {
-		line.classList.toggle("shown", count > 1);
-		if (count > 1) text.textContent = `${count} viewing this page`;
+	const showCount = () => {
+		const line = document.querySelector<HTMLElement>("[data-visitor-count]");
+		if (!line) return;
+		line.classList.toggle("shown", visitors > 1);
+		if (visitors > 1) line.querySelector<HTMLElement>(".text")!.textContent = `${visitors} viewing this page`;
 	};
 
 	onPresenceMessage((message) => {
-		if (message.type === "visitors") showCount(message.count);
+		if (message.type !== "visitors") return;
+		visitors = message.count;
+		showCount();
 	});
-	onPresenceClose(() => showCount(0));
+	onPresenceClose(() => {
+		visitors = 0;
+		showCount();
+	});
+	document.addEventListener("astro:page-load", showCount);
 </script>
 
 <style>

@@ -35,15 +35,6 @@ const links = [
 <script>
 	import { prefersReducedMotion } from "~/scripts/motion";
 
-	for (const link of document.querySelectorAll<HTMLAnchorElement>(".links-row a[data-email-base64]"))
-		link.href = `mailto:${atob(link.dataset.emailBase64!)}`;
-
-	const status = document.querySelector<HTMLElement>(".links-row [data-copy-status]")!;
-	const announce = (message: string) => {
-		status.textContent = "";
-		setTimeout(() => (status.textContent = message), 50);
-	};
-
 	const messages = [
 		"Username copied!",
 		"Username double copied!",
@@ -55,43 +46,55 @@ const links = [
 		"Copied...",
 	];
 
-	for (const button of document.querySelectorAll<HTMLButtonElement>(".links-row button[data-copy]")) {
-		const text = button.dataset.copy ?? "";
-		const template = button.querySelector<HTMLElement>(".copied")!;
-		let copies = 0;
-		const rising = new Set<Animation>();
-		button.addEventListener("click", async () => {
-			try {
-				await navigator.clipboard.writeText(text);
-			} catch {
-				button.querySelector(".name")!.textContent = text;
-				announce(`Could not copy. Username: ${text}`);
-				return;
-			}
-			announce(`Copied ${text}`);
-			const message = template.cloneNode() as HTMLElement;
-			message.textContent = messages[Math.min(copies, messages.length - 1)]!;
-			copies++;
-			const x = `calc(-50% + ${Math.round((Math.random() - 0.5) * 24)}px)`;
-			const rise = prefersReducedMotion() ? "0" : "-1.5rem";
-			button.append(message);
-			for (const older of rising) older.updatePlaybackRate(3);
-			const animation = message.animate(
-				[
-					{ opacity: 0, translate: `${x} 0.25rem` },
-					{ opacity: 1, translate: `${x} 0`, offset: 0.15 },
-					{ opacity: 1, translate: `${x} -0.5rem`, offset: 0.5 },
-					{ opacity: 0, translate: `${x} ${rise}` },
-				],
-				{ duration: 1200, easing: "ease-out" },
-			);
-			rising.add(animation);
-			animation.onfinish = () => {
-				rising.delete(animation);
-				message.remove();
-			};
-		});
-	}
+	document.addEventListener("astro:page-load", () => {
+		for (const link of document.querySelectorAll<HTMLAnchorElement>(".links-row a[data-email-base64]"))
+			link.href = `mailto:${atob(link.dataset.emailBase64!)}`;
+
+		const status = document.querySelector<HTMLElement>(".links-row [data-copy-status]");
+		if (!status) return;
+		const announce = (message: string) => {
+			status.textContent = "";
+			setTimeout(() => (status.textContent = message), 50);
+		};
+
+		for (const button of document.querySelectorAll<HTMLButtonElement>(".links-row button[data-copy]")) {
+			const text = button.dataset.copy ?? "";
+			const template = button.querySelector<HTMLElement>(".copied")!;
+			let copies = 0;
+			const rising = new Set<Animation>();
+			button.addEventListener("click", async () => {
+				try {
+					await navigator.clipboard.writeText(text);
+				} catch {
+					button.querySelector(".name")!.textContent = text;
+					announce(`Could not copy. Username: ${text}`);
+					return;
+				}
+				announce(`Copied ${text}`);
+				const message = template.cloneNode() as HTMLElement;
+				message.textContent = messages[Math.min(copies, messages.length - 1)]!;
+				copies++;
+				const x = `calc(-50% + ${Math.round((Math.random() - 0.5) * 24)}px)`;
+				const rise = prefersReducedMotion() ? "0" : "-1.5rem";
+				button.append(message);
+				for (const older of rising) older.updatePlaybackRate(3);
+				const animation = message.animate(
+					[
+						{ opacity: 0, translate: `${x} 0.25rem` },
+						{ opacity: 1, translate: `${x} 0`, offset: 0.15 },
+						{ opacity: 1, translate: `${x} -0.5rem`, offset: 0.5 },
+						{ opacity: 0, translate: `${x} ${rise}` },
+					],
+					{ duration: 1200, easing: "ease-out" },
+				);
+				rising.add(animation);
+				animation.onfinish = () => {
+					rising.delete(animation);
+					message.remove();
+				};
+			});
+		}
+	});
 </script>
 
 <style>

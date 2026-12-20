@@ -1,4 +1,17 @@
-<article class="content-card">
+---
+import TherianSymbol from "~/assets/icons/therian.svg";
+import PawIcon from "~/assets/icons/tabler/paw-filled.svg";
+
+const pawTrailSteps = [0, 1, 2, 3, 4, 5, 6, 7];
+---
+
+<article class="content-card" transition:name="content-card" transition:animate="initial">
+	<div class="card-corner-art" aria-hidden="true">
+		<TherianSymbol class="therian-watermark" />
+		<div class="paw-trail">
+			{pawTrailSteps.map((step) => <PawIcon class="paw-print" style={`--step: ${step}`} />)}
+		</div>
+	</div>
 	<slot />
 </article>
 
@@ -18,9 +31,71 @@
 		background: url("../assets/patterns/grain.svg"), rgb(20 18 26);
 	}
 
+	.card-corner-art {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		overflow: hidden;
+		border-radius: var(--radius-md);
+		pointer-events: none;
+	}
+
+	.therian-watermark {
+		position: absolute;
+		top: -3rem;
+		right: -3rem;
+		width: 16rem;
+		height: 16rem;
+		color: #000;
+		opacity: 0.1;
+	}
+
+	.paw-trail {
+		position: absolute;
+		right: 9rem;
+		bottom: -2.5rem;
+		rotate: 45deg;
+		transform-origin: bottom right;
+		color: #000;
+		opacity: 0.15;
+	}
+
+	.paw-print {
+		position: absolute;
+		bottom: calc(var(--step) * 2.25rem);
+		right: calc(mod(var(--step), 2) * 1.5rem);
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+
 	@media (width < 33.75rem) {
 		.content-card {
 			padding: var(--spacing-lg) var(--spacing-md);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(::view-transition-group(content-card)) {
+			overflow: clip;
+			border-radius: var(--radius-md);
+			animation-duration: 220ms;
+			animation-timing-function: ease-out;
+		}
+
+		:global(::view-transition-old(content-card)),
+		:global(::view-transition-new(content-card)) {
+			height: 100%;
+			object-fit: none;
+			object-position: top;
+			animation-duration: 220ms;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(::view-transition-group(*)),
+		:global(::view-transition-old(*)),
+		:global(::view-transition-new(*)) {
+			animation: none !important;
 		}
 	}
 </style>

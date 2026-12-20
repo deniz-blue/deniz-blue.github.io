@@ -1,6 +1,10 @@
 ---
 import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
 import ParallaxBackground from "~/components/ParallaxBackground.astro";
+import Avatar from "~/components/Avatar.astro";
+import ContentCard from "~/components/ContentCard.astro";
+import LiveCursors from "~/components/LiveCursors.astro";
 import "~/styles/global.css";
 
 interface Props {
@@ -20,14 +24,27 @@ const { title } = Astro.props;
 		<Font cssVariable="--font-lexend" preload />
 		<meta name="theme-color" content="#0b0b0d" />
 		<link rel="icon" type="image/png" href="/favicon.png" />
+		<link rel="alternate" type="application/rss+xml" title="deniz.blue" href="/rss.xml" />
 		<link rel="me" href="https://furry.engineer/@deniz" />
 		<link rel="me" href="https://github.com/deniz-blue" />
 		<title>{title}</title>
+		<ClientRouter />
 	</head>
 	<body>
-		<ParallaxBackground />
+		<div class="persisted" transition:persist="parallax-background"><ParallaxBackground /></div>
 		<main>
-			<slot />
+			<div class="shell">
+				<aside class="beside-card">
+					<slot name="beside-card" />
+				</aside>
+				<div class="avatar-row" transition:name="avatar" transition:animate="none" transition:persist="avatar">
+					<Avatar />
+				</div>
+				<ContentCard>
+					<div class="persisted" transition:persist="live-cursors"><LiveCursors /></div>
+					<slot />
+				</ContentCard>
+			</div>
 		</main>
 	</body>
 </html>
@@ -37,13 +54,43 @@ const { title } = Astro.props;
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
+		justify-content: flex-start;
 		align-items: center;
 		box-sizing: border-box;
 		max-width: 1140px;
 		min-height: 100vh;
 		margin: 0 auto;
 		padding: calc(1.5 * var(--spacing-xl)) var(--spacing-md) 50vh;
+	}
+
+	.persisted {
+		display: contents;
+	}
+
+	.shell {
+		display: grid;
+		grid-template-columns: minmax(0, var(--container-size-sm));
+		justify-content: center;
+		column-gap: var(--spacing-md);
+		width: 100%;
+	}
+
+	@media (width >= 71rem) {
+		.shell {
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--container-size-sm)) minmax(0, 1fr);
+		}
+
+		.avatar-row {
+			grid-area: 1 / 2;
+		}
+
+		.beside-card {
+			grid-area: 2 / 1;
+		}
+
+		.shell > :global(.content-card) {
+			grid-area: 2 / 2;
+		}
 	}
 
 	@media (width < 33.75rem) {
