@@ -18,7 +18,7 @@ export const createTwinkle = (string: HTMLElement) => {
 
 	const glow = () => {
 		const now = performance.now();
-		string.querySelectorAll<HTMLElement>("button").forEach((bulb, index) => {
+		string.querySelectorAll<HTMLElement>(".christmas-bulb").forEach((bulb, index) => {
 			const level = brightness(index, now);
 			if (written.get(bulb) === level) return;
 			bulb.style.setProperty("--glow", String(level));

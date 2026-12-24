@@ -12,12 +12,33 @@
 	z-index: 1;
 	height: 1.25rem;
 	pointer-events: none;
+}
+
+[data-christmas-snow] {
+	position: relative;
+	overflow: visible !important;
+}
+
+.hover-pill > .christmas-ledge {
+	right: 9px;
+	left: 9px;
+}
+
+.hover-zoom-image > .christmas-ledge {
+	transition: opacity 0.2s ease-in-out;
+}
+
+.hover-zoom-image:hover > .christmas-ledge {
+	opacity: 0;
+}
+
+.christmas-card-ledge {
 	view-transition-name: christmas-ledge;
 }
 
 .christmas-snow {
 	position: absolute;
-	bottom: calc(100% - 2px);
+	bottom: 100%;
 	left: 0;
 	overflow: visible;
 	fill: #cbc4e0;
@@ -28,6 +49,11 @@
 	position: absolute;
 	border-radius: 50%;
 	background: #d6d0ea;
+}
+
+.christmas-lights {
+	position: absolute;
+	inset: 0;
 }
 
 .christmas-wire {
@@ -42,17 +68,8 @@
 
 .christmas-bulb {
 	position: absolute;
-	box-sizing: border-box;
 	width: 16px;
-	height: 15px;
-	margin: 0;
-	padding: 0;
-	border: 0;
-	border-radius: 4px;
-	background: none;
 	translate: -50% -1px;
-	cursor: pointer;
-	pointer-events: auto;
 }
 
 .christmas-bulb::before,
@@ -82,10 +99,6 @@
 }
 
 @media (width < 33.75rem) {
-	.christmas-bulb {
-		height: 13px;
-	}
-
 	.christmas-bulb::after {
 		width: 6px;
 		height: 8px;

@@ -122,7 +122,7 @@ const animated = windows.map(({ poses, rest, spin }, index) => {
 });
 ---
 
-<div class="screen" style={{ "--loop-duration": `${LOOP_SECONDS}s` }} aria-hidden="true">
+<div class="screen" data-christmas-snow style={{ "--loop-duration": `${LOOP_SECONDS}s` }} aria-hidden="true">
 	{
 		animated.map(({ rest, animationNames, timingFunctions }) => (
 			<div

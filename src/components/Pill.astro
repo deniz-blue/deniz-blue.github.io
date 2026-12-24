@@ -15,6 +15,7 @@ const { href, icon, name, ...attributes } = Astro.props;
 
 <a
 	{...attributes}
+	data-christmas-snow
 	class:list={["pill", "hover-pill", "tinted", { "with-icon": icon }]}
 	href={href}
 	{...externalLinkAttributes(href)}

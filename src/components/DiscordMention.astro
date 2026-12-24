@@ -8,7 +8,7 @@ interface Props {
 const { href } = Astro.props;
 ---
 
-<a class="mention" href={href} {...externalLinkAttributes(href)}><slot /></a>
+<a class="mention" data-christmas-snow href={href} {...externalLinkAttributes(href)}><slot /></a>
 
 <style>
 	.mention {

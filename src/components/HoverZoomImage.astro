@@ -10,7 +10,7 @@ interface Props {
 const { image, caption } = Astro.props;
 ---
 
-<span class="hover-zoom-image">
+<span class="hover-zoom-image" data-christmas-snow>
 	<Image src={image} alt="" width={320} height={180} densities={[1, 2]} />
 	<span class="caption">{caption}</span>
 </span>

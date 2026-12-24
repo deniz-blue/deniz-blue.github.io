@@ -3,13 +3,13 @@ export type Removed = { column: number; amount: number };
 
 const EDGE_COLUMNS = 3;
 const STARTING_SHARE = 0.5;
-const GRAIN = 0.7;
+const GRAIN = 0.2;
 const SPOTS_PER_SETTLE = 0.09;
 
 const unevenness = (column: number) =>
 	0.7 + 0.18 * Math.sin(column * 0.31) + 0.12 * Math.sin(column * 0.83 + 2);
 
-const edgeTaper = (column: number, columns: number) => Math.min(1, (Math.min(column, columns - 1 - column) + 0.4) / EDGE_COLUMNS);
+const edgeTaper = (column: number, columns: number) => Math.min(1, (Math.min(column, columns - 1 - column) + 1) / EDGE_COLUMNS);
 
 export const createPile = (columns: number, depth: number, share = STARTING_SHARE): Pile => {
 	const limits = Array.from({ length: columns }, (_, column) => depth * unevenness(column) * edgeTaper(column, columns));
@@ -27,10 +27,10 @@ export const isFull = ({ limits, heights }: Pile) => heights.every((height, colu
 export const knockOff = ({ limits, heights }: Pile, center: number, radius: number): { pile: Pile; removed: Removed[] } => {
 	const kept = heights.map((height, column) => {
 		const distance = Math.abs(column - center) / radius;
-		return distance >= 1 ? height : height * distance ** 3;
+		return distance >= 1 ? height : height * Math.max(0, distance * 2 - 1) ** 2;
 	});
 	const removed = heights
 		.map((height, column) => ({ column, amount: height - kept[column]! }))
-		.filter(({ amount }) => amount > 1);
+		.filter(({ amount }) => amount > 0);
 	return { pile: { limits, heights: kept }, removed };
 };

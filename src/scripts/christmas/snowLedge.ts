@@ -1,19 +1,17 @@
 import { listenForBrushes } from "~/scripts/christmas/brushInput";
 import { createFlakeDropper } from "~/scripts/christmas/flakes";
 import { createPile, isFull, knockOff, settle } from "~/scripts/christmas/pile";
-import { PILE_OVERHANG, pileOutline } from "~/scripts/christmas/pileOutline";
+import { pileOutline } from "~/scripts/christmas/pileOutline";
 import { prefersReducedMotion } from "~/scripts/motion";
 import { watchOnScreen } from "~/scripts/onScreen";
 
 const COLUMN = 5;
-const SETTLE_MS = 500;
+const SETTLE_MS = 1500;
 const BRUSH_RADIUS = 24;
 const REACH_ABOVE = 8;
 const REACH_BELOW = 6;
 const STILL_SHARE = 0.85;
 const SVG = "http://www.w3.org/2000/svg";
-
-const depthFor = (width: number) => (width < 500 ? 7 : 10);
 
 const createDrawing = (parent: HTMLElement) => {
 	const svg = document.createElementNS(SVG, "svg");
@@ -23,14 +21,14 @@ const createDrawing = (parent: HTMLElement) => {
 	svg.append(path);
 	parent.append(svg);
 	return (heights: number[], width: number) => {
-		const base = depthFor(width) + 2;
+		const base = Math.max(...heights);
 		svg.setAttribute("width", String(width));
-		svg.setAttribute("height", String(base + PILE_OVERHANG));
+		svg.setAttribute("height", String(base));
 		path.setAttribute("d", pileOutline(heights, width, base));
 	};
 };
 
-export const createSnowLedge = (ledge: HTMLElement) => {
+export const createSnowLedge = (ledge: HTMLElement, depthFor: (width: number) => number) => {
 	const still = prefersReducedMotion();
 	const draw = createDrawing(ledge);
 	const drop = createFlakeDropper(ledge);
@@ -66,7 +64,7 @@ export const createSnowLedge = (ledge: HTMLElement) => {
 		if (removed.length === 0) return;
 		pile = left;
 		draw(pile.heights, width);
-		if (!still) removed.forEach(({ column, amount }) => scatter(column, amount, step));
+		if (!still) removed.filter(({ amount }) => amount > 1).forEach(({ column, amount }) => scatter(column, amount, step));
 		pileUp();
 	};
 

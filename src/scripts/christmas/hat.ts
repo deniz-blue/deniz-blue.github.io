@@ -7,10 +7,24 @@ import type { AccessoryData, AvatarFace, AvatarNode } from "~/scripts/avatar/typ
 
 const hat = hatData as AccessoryData;
 
-const TIP_FEEL: DangleFeel = { stiffness: 0.22, damping: 0.24, leanPerTurn: 1.3, pitchPerNod: 0.5, pitchLimit: 7, petSwing: 9 };
-const POMPOM_FEEL: DangleFeel = { stiffness: 0.14, damping: 0.14, leanPerTurn: 2, pitchPerNod: 0.7, pitchLimit: 9, petSwing: 16 };
+const feel = (stiffness: number, damping: number, leanPerTurn: number, petSwing: number): DangleFeel => ({
+	stiffness,
+	damping,
+	leanPerTurn,
+	petSwing,
+	pitchPerNod: 0.3,
+	pitchLimit: 4,
+});
 
-const dangle = (bone: string, feel: DangleFeel): Dangle => ({ bone, feel, pitch: RESTING, lean: RESTING });
+const HANGING: [string, DangleFeel][] = [
+	["HatSeg2", feel(0.3, 0.35, 0.15, 1)],
+	["HatSeg3", feel(0.26, 0.3, 0.3, 1.5)],
+	["HatSeg4", feel(0.22, 0.26, 0.55, 3)],
+	["HatTip", feel(0.18, 0.2, 0.8, 6)],
+	["HatPompom", feel(0.13, 0.14, 1.2, 12)],
+];
+
+const dangle = ([bone, feel]: [string, DangleFeel]): Dangle => ({ bone, feel, pitch: RESTING, lean: RESTING });
 
 const textureClass = (face: AvatarFace) => `santa-hat-${faceTextureClass(face)}`;
 
@@ -45,6 +59,6 @@ export const putOnHat = () => {
 	for (const root of hat.nodes) {
 		const element = buildNode(root, { node, face });
 		head.append(element);
-		attachToAvatar({ element, dangles: [dangle("HatTip", TIP_FEEL), dangle("HatPompom", POMPOM_FEEL)] });
+		attachToAvatar({ element, dangles: HANGING.map(dangle) });
 	}
 };
