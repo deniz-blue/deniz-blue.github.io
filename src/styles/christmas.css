@@ -33,6 +33,8 @@
 }
 
 .christmas-card-ledge {
+	right: 6px;
+	left: 6px;
 	view-transition-name: christmas-ledge;
 }
 
