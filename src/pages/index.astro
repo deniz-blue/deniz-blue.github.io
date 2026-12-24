@@ -24,6 +24,9 @@ import VisitorCount from "~/components/VisitorCount.astro";
 import NotebookIcon from "~/assets/icons/tabler/notebook.svg";
 import ArrowRightIcon from "~/assets/icons/tabler/arrow-right.svg";
 import hlrVillage from "~/assets/hlr-village.webp";
+import { getPosts } from "~/scripts/posts";
+
+const [newestPost] = await getPosts();
 ---
 
 <Base title="deniz.blue">
@@ -39,7 +42,7 @@ import hlrVillage from "~/assets/hlr-village.webp";
 				<LinksRow />
 				<LocalTime />
 				<p>
-					<a class="blog-line" href="/blog/">
+					<a class="blog-line" href={`/blog/${newestPost!.id}/`}>
 						<NotebookIcon class="icon" aria-hidden="true" />
 						Blog
 						<ArrowRightIcon class="icon" aria-hidden="true" />
