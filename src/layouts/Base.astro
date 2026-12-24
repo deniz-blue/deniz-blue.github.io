@@ -42,10 +42,18 @@ const { title } = Astro.props;
 				</div>
 				<ContentCard>
 					<div class="persisted" transition:persist="live-cursors"><LiveCursors /></div>
+					<div class="persisted" transition:persist="christmas-trim" data-christmas-trim></div>
 					<slot />
 				</ContentCard>
 			</div>
 		</main>
+		<script>
+			import { wantsChristmas } from "~/scripts/christmas/season";
+
+			if (wantsChristmas(location.search, new Date())) {
+				import("~/scripts/christmas/dress").then(({ dressForChristmas }) => dressForChristmas());
+			}
+		</script>
 	</body>
 </html>
 

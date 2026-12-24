@@ -1,0 +1,103 @@
+.christmas-sky {
+	z-index: -1;
+	--snow-fall-size: 7px;
+	--snow-fall-color: rgb(222 214 242 / 60%);
+}
+
+.christmas-ledge {
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	z-index: 1;
+	height: 1.25rem;
+	pointer-events: none;
+	view-transition-name: christmas-ledge;
+}
+
+.christmas-snow {
+	position: absolute;
+	bottom: calc(100% - 2px);
+	left: 0;
+	overflow: visible;
+	fill: #cbc4e0;
+	opacity: 0.9;
+}
+
+.christmas-flake {
+	position: absolute;
+	border-radius: 50%;
+	background: #d6d0ea;
+}
+
+.christmas-wire {
+	position: absolute;
+	top: 0;
+	left: 0;
+	overflow: visible;
+	fill: none;
+	stroke: #4d6658;
+	stroke-width: 1.5;
+}
+
+.christmas-bulb {
+	position: absolute;
+	box-sizing: border-box;
+	width: 16px;
+	height: 15px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	translate: -50% -1px;
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+.christmas-bulb::before,
+.christmas-bulb::after {
+	position: absolute;
+	left: 50%;
+	translate: -50% 0;
+	content: "";
+}
+
+.christmas-bulb::before {
+	top: 0;
+	width: 5px;
+	height: 4px;
+	border-radius: 1px;
+	background: #4d6658;
+}
+
+.christmas-bulb::after {
+	top: 3px;
+	width: 7px;
+	height: 10px;
+	border-radius: 45% 45% 50% 50%;
+	background: var(--bulb);
+	opacity: var(--glow, 1);
+	box-shadow: 0 0 9px 2px color-mix(in srgb, var(--bulb) 50%, transparent);
+}
+
+@media (width < 33.75rem) {
+	.christmas-bulb {
+		height: 13px;
+	}
+
+	.christmas-bulb::after {
+		width: 6px;
+		height: 8px;
+		box-shadow: 0 0 7px 1px color-mix(in srgb, var(--bulb) 50%, transparent);
+	}
+}
+
+::view-transition-group(christmas-ledge),
+::view-transition-new(christmas-ledge) {
+	animation: none;
+}
+
+::view-transition-old(christmas-ledge) {
+	display: none;
+}

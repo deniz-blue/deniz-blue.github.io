@@ -27,3 +27,5 @@ export type AvatarData = {
 	layers: { head: AvatarNode[]; body: AvatarNode[]; arms: AvatarNode[] };
 	shadedTextureUrls: Record<string, string>;
 };
+
+export type AccessoryData = { nodes: AvatarNode[]; shadedTextureUrls: Record<string, string> };

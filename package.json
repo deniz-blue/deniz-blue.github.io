@@ -17,11 +17,13 @@
 		"preview": "astro preview",
 		"deploy": "astro build && wrangler deploy",
 		"astro": "astro",
-		"convert-avatar": "node tools/avatar/convert.ts"
+		"convert-avatar": "node tools/avatar/convert.ts",
+		"convert-santa-hat": "node tools/avatar/convertSantaHat.ts"
 	},
 	"dependencies": {
 		"@astrojs/markdown-satteri": "0.4.2",
 		"@astrojs/rss": "^4.0.20",
+		"@zachleat/snow-fall": "^2.0.0",
 		"astro": "^7.3.5",
 		"partysocket": "^1.3.0",
 		"perfect-cursors": "^1.0.5"

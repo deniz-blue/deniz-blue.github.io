@@ -1,4 +1,5 @@
 import { AVATAR_ANIMATIONS } from "~/assets/avatar/avatarAnimations";
+import { onAvatarAttachment } from "~/scripts/avatar/attachments";
 import { poseVariable } from "~/scripts/avatar/css";
 import { STRAIGHT_AHEAD } from "~/scripts/avatar/gaze";
 import { drawHearts, findHeartLayers } from "~/scripts/avatar/heartElements";
@@ -40,6 +41,10 @@ export const animateAvatar = (avatar: HTMLElement) => {
 		drawHearts(heartLayers, heartElements, previous.hearts, current.hearts, delta);
 		frame = delta < 1 ? requestAnimationFrame(render) : undefined;
 	};
+	onAvatarAttachment(({ element, dangles }) => {
+		for (const [name, nodes] of nodesByPoseVariable(element)) posedNodes.set(name, nodes);
+		current = { ...current, dangles: [...current.dangles, ...dangles] };
+	});
 	watchOnScreen(avatar, (visible) => (onScreen = visible));
 	setInterval(() => {
 		if (!onScreen) return;

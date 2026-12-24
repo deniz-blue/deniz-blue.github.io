@@ -5,6 +5,7 @@ import { RESTING_EARS } from "~/scripts/avatar/ears";
 import { sampleAnimation } from "~/scripts/avatar/keyframes";
 import { addVectors, lerp, type Point } from "~/scripts/avatar/math";
 import type { SimulationState } from "~/scripts/avatar/simulation";
+import type { Spring } from "~/scripts/avatar/spring";
 
 const { lookHorizontal, lookVertical, blink } = AVATAR_ANIMATIONS;
 const HEAD_BONE = "Head";
@@ -30,19 +31,24 @@ const boneOffsets = (eye: Point, blinkSeconds: number) =>
 
 const translate = ([x, y, z]: Vector3) => `translate3d(${cssPixels(-x)},${cssPixels(-y)},${cssPixels(-z)})`;
 
+type SprungBone = { bone: string; pitch: Spring; lean: Spring };
+
+const springRotations = (previous: SprungBone[], current: SprungBone[], delta: number) =>
+	current.map((sprung, index): [string, string] => {
+		const before = previous[index] ?? sprung;
+		const lean = lerp(before.lean.position, sprung.lean.position, delta);
+		const pitch = lerp(before.pitch.position, sprung.pitch.position, delta);
+		return [poseVariable(sprung.bone), `rotateZ(${cssDegrees(lean)}) rotateX(${cssDegrees(pitch)})`];
+	});
+
 export const poseValues = (previous: SimulationState, current: SimulationState, delta: number): [string, string][] => {
 	const head = { yaw: lerp(previous.head.yaw, current.head.yaw, delta), pitch: lerp(previous.head.pitch, current.head.pitch, delta) };
 	const eye = { x: lerp(previous.eye.x, current.eye.x, delta), y: lerp(previous.eye.y, current.eye.y, delta) };
 	const offsets = [...boneOffsets(eye, blinkSecondsAt(previous, current, delta))];
-	const ears = current.ears.map((ear, index): [string, string] => {
-		const before = previous.ears[index] ?? ear;
-		const lean = lerp(before.lean.position, ear.lean.position, delta);
-		const pitch = lerp(before.pitch.position, ear.pitch.position, delta);
-		return [poseVariable(ear.bone), `rotateZ(${cssDegrees(lean)}) rotateX(${cssDegrees(pitch)})`];
-	});
 	return [
 		[poseVariable(HEAD_BONE), `rotateY(${cssDegrees(head.yaw)}) rotateX(${cssDegrees(head.pitch)})`],
 		...offsets.map(([bone, offset]): [string, string] => [poseVariable(bone), translate(offset)]),
-		...ears,
+		...springRotations(previous.ears, current.ears, delta),
+		...springRotations(previous.dangles, current.dangles, delta),
 	];
 };

@@ -14,6 +14,9 @@ importers:
       '@astrojs/rss':
         specifier: ^4.0.20
         version: 4.0.20
+      '@zachleat/snow-fall':
+        specifier: ^2.0.0
+        version: 2.0.0
       astro:
         specifier: ^7.3.5
         version: 7.3.5(@types/node@26.6.12)
@@ -1072,6 +1075,9 @@ packages:
 
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
+
+  '@zachleat/snow-fall@2.0.0':
+    resolution: {integrity: sha512-cdODFW+6Td24JsRy1nFsTwLgj/NoAMb2WZCbkTMBY6U7EtS9UrCLFlZqA/6WdebM5qUfK2lQEf4ryeyisKWOmg==}
 
   abort-controller@3.0.0:
     resolution: {integrity: sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg==}
@@ -2782,6 +2788,8 @@ snapshots:
       '@types/yargs-parser': 21.0.3
 
   '@ungap/structured-clone@1.4.0': {}
+
+  '@zachleat/snow-fall@2.0.0': {}
 
   abort-controller@3.0.0:
     dependencies:

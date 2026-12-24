@@ -1,4 +1,4 @@
-import type { AvatarFace, AvatarAnimations, AvatarData } from "~/scripts/avatar/types";
+import type { AccessoryData, AvatarFace, AvatarAnimations, AvatarData } from "~/scripts/avatar/types";
 import { PIXELS_PER_UNIT, faceTextureClass } from "../../src/scripts/avatar/css.ts";
 import { positionTracks } from "./animations.ts";
 import type { BlockbenchModel, Uv } from "./blockbench.ts";
@@ -77,6 +77,19 @@ export const convertAvatar = async (model: BlockbenchModel): Promise<AvatarData>
 		layers,
 		shadedTextureUrls: await shadeTextures(Object.values(layers).flat().flatMap(facesOf), textures, model.resolution),
 	};
+};
+
+export const convertAccessory = async (model: BlockbenchModel, boneName: string): Promise<AccessoryData> => {
+	const textures = await Promise.all(model.textures.map((texture) => decodeTexture(texture.source)));
+	const [bone] = buildAvatarTree(model, {
+		hiddenGroups: [],
+		unseenFaces: ["south"],
+		unseenFacesByGroup: {},
+		outfit: { texture: 0, inflateByElement: {} },
+		isTransparent: () => false,
+	});
+	if (bone?.name !== boneName) throw new Error(`the model has no top ${boneName} group`);
+	return { nodes: bone.children, shadedTextureUrls: await shadeTextures(bone.children.flatMap(facesOf), textures, model.resolution) };
 };
 
 export const avatarAnimations = (model: BlockbenchModel): AvatarAnimations => ({

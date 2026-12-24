@@ -1,0 +1,497 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "free",
+		"box_uv": false
+	},
+	"name": "santaHat",
+	"resolution": {
+		"width": 64,
+		"height": 64
+	},
+	"elements": [
+		{
+			"name": "Brim",
+			"type": "cube",
+			"box_uv": false,
+			"from": [
+				-2.5,
+				32,
+				-4.35
+			],
+			"to": [
+				2.5,
+				33,
+				-2.35
+			],
+			"origin": [
+				-2.5,
+				32,
+				-4.35
+			],
+			"inflate": 0.25,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5,
+						1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						5,
+						0,
+						10,
+						1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						12,
+						1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						14,
+						1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						14,
+						0,
+						19,
+						1.9999999999999996
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						19,
+						0,
+						24,
+						1.9999999999999996
+					],
+					"texture": 0
+				}
+			},
+			"uuid": "5a27a000-0000-4000-8000-000000000001"
+		},
+		{
+			"name": "Base",
+			"type": "cube",
+			"box_uv": false,
+			"from": [
+				-2,
+				33,
+				-4.1
+			],
+			"to": [
+				2,
+				35,
+				-2.1
+			],
+			"origin": [
+				-2,
+				33,
+				-4.1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						24,
+						0,
+						28,
+						2
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						28,
+						0,
+						32,
+						2
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						32,
+						0,
+						34,
+						2
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						34,
+						0,
+						36,
+						2
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						36,
+						0,
+						40,
+						1.9999999999999996
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						40,
+						0,
+						44,
+						1.9999999999999996
+					],
+					"texture": 0
+				}
+			},
+			"uuid": "5a27a000-0000-4000-8000-000000000002"
+		},
+		{
+			"name": "Middle",
+			"type": "cube",
+			"box_uv": false,
+			"from": [
+				-1.5,
+				35,
+				-3.9
+			],
+			"to": [
+				1.5,
+				36,
+				-2.3
+			],
+			"origin": [
+				-1.5,
+				35,
+				-3.9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						44,
+						0,
+						47,
+						1
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						47,
+						0,
+						50,
+						1
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						50,
+						0,
+						51.6,
+						1
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						52,
+						0,
+						53.6,
+						1
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						54,
+						0,
+						57,
+						1.6
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						57,
+						0,
+						60,
+						1.6
+					],
+					"texture": 0
+				}
+			},
+			"uuid": "5a27a000-0000-4000-8000-000000000003"
+		},
+		{
+			"name": "Tip",
+			"type": "cube",
+			"box_uv": false,
+			"from": [
+				-1.25,
+				35.5,
+				-3.8
+			],
+			"to": [
+				0.75,
+				38,
+				-2.4
+			],
+			"origin": [
+				-1.25,
+				35.5,
+				-3.8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						60,
+						0,
+						62,
+						2.5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						62,
+						0,
+						64,
+						2.5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						3,
+						1.4,
+						5.5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						2,
+						3,
+						3.4,
+						5.5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						3,
+						6,
+						4.4
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						6,
+						3,
+						8,
+						4.4
+					],
+					"texture": 0
+				}
+			},
+			"uuid": "5a27a000-0000-4000-8000-000000000004"
+		},
+		{
+			"name": "Pompom",
+			"type": "cube",
+			"box_uv": false,
+			"from": [
+				-1.25,
+				37.25,
+				-4.1
+			],
+			"to": [
+				0.75,
+				39.25,
+				-2.1
+			],
+			"origin": [
+				-1.25,
+				37.25,
+				-4.1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						3,
+						10,
+						5
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						3,
+						12,
+						5
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						3,
+						14,
+						5
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						14,
+						3,
+						16,
+						5
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						16,
+						3,
+						18,
+						5
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						18,
+						3,
+						20,
+						5
+					],
+					"texture": 0
+				}
+			},
+			"uuid": "5a27a000-0000-4000-8000-000000000005"
+		}
+	],
+	"groups": [
+		{
+			"name": "HatPompom",
+			"origin": [
+				-0.25,
+				38,
+				-3.1
+			],
+			"rotation": [
+				0,
+				0,
+				48
+			],
+			"uuid": "5a27a000-0000-4000-8000-000000000006"
+		},
+		{
+			"name": "HatTip",
+			"origin": [
+				-0.25,
+				35.75,
+				-3.1
+			],
+			"rotation": [
+				0,
+				0,
+				52
+			],
+			"uuid": "5a27a000-0000-4000-8000-000000000007"
+		},
+		{
+			"name": "SantaHat",
+			"origin": [
+				0,
+				32.5,
+				-3
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"uuid": "5a27a000-0000-4000-8000-000000000008"
+		},
+		{
+			"name": "Head",
+			"origin": [
+				0,
+				24,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"uuid": "5a27a000-0000-4000-8000-000000000009"
+		}
+	],
+	"outliner": [
+		{
+			"uuid": "5a27a000-0000-4000-8000-000000000009",
+			"isOpen": true,
+			"children": [
+				{
+					"uuid": "5a27a000-0000-4000-8000-000000000008",
+					"isOpen": true,
+					"children": [
+						"5a27a000-0000-4000-8000-000000000001",
+						"5a27a000-0000-4000-8000-000000000002",
+						"5a27a000-0000-4000-8000-000000000003",
+						{
+							"uuid": "5a27a000-0000-4000-8000-000000000007",
+							"isOpen": true,
+							"children": [
+								"5a27a000-0000-4000-8000-000000000004",
+								{
+									"uuid": "5a27a000-0000-4000-8000-000000000006",
+									"isOpen": true,
+									"children": [
+										"5a27a000-0000-4000-8000-000000000005"
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"textures": [
+		{
+			"name": "santaHat.png",
+			"id": "0",
+			"uuid": "5a27a000-0000-4000-8000-000000000010",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAA1UlEQVR4nO3UvQ3CMBCG4ZuFkpIRqGjZK0NkBkago6Wiok5BCaKgCLooH/p0EghBgSLeRzr5J3ZiO7bj1J376+XWH/bdEFlWmrHbHh/lzKte/bze+6nczld9M1v2m8V6iCxnmnUK1evZs7JS71Pb1ry+VZ8r4lN1gbQYmfpC1QFp8K8m721rm3fH55P09+qdqo9/U3dO+OrUP5BR/3Dd6n48sk1MTTtuNT8vvhD1zCv87vB7IqamGSf/9aUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxC/dAY9VnCy7aNNvAAAAAElFTkSuQmCC"
+		}
+	]
+}
